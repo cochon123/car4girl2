@@ -102,17 +102,23 @@ function BayModel({ bay, onPick, onViews }: { bay: Bay; onPick: (id: ItemId) => 
   // camera presets from the hotspots
   useEffect(() => {
     root.updateMatrixWorld(true)
-    const box = new THREE.Box3().setFromObject(root)
+    // frame the overview on the things you can check (the raised hood would otherwise fill the view)
+    const box = new THREE.Box3()
+    for (const it of ITEMS) {
+      const hs = node(root, it.hs)
+      if (hs) box.expandByPoint(hs.getWorldPosition(new THREE.Vector3()))
+    }
+    if (box.isEmpty()) box.setFromObject(root)
     const c = box.getCenter(new THREE.Vector3())
-    const size = box.getSize(new THREE.Vector3()).length()
+    const size = Math.max(0.6, box.getSize(new THREE.Vector3()).length())
     const views: Record<string, View> = {
-      overview: [c.x + size * 0.05, c.y + size * 0.62, c.z + size * 0.62, c.x, c.y - size * 0.05, c.z - size * 0.05],
+      overview: [c.x + size * 0.05, c.y + size * 1.3, c.z + size * 1.2, c.x, c.y - 0.06, c.z - 0.04],
     }
     for (const it of ITEMS) {
       const hs = node(root, it.hs)
       if (!hs) continue
       const p = hs.getWorldPosition(new THREE.Vector3())
-      views[it.id] = [p.x + it.look[0], p.y + it.look[1], p.z + it.look[2], p.x, p.y - 0.02, p.z]
+      views[it.id] = [p.x + it.look[0] * 1.35, p.y + it.look[1] * 1.35, p.z + it.look[2] * 1.35, p.x, p.y - 0.02, p.z]
     }
     // the dipstick reading view backs off to see the whole pulled-out blade
     const hsDip = node(root, 'HS_Dipstick')
