@@ -22,8 +22,11 @@ file and the model's `manifest.json` in the same change.
   **not** survive glTF export; bake them or replace them with real geometry. Use
   `emission` for lights. Name materials exactly as listed: the site overrides some of
   them by name.
-- **No real brands.** No real manufacturer logos, badges, grille shapes or recognisable
-  real car designs. Original design only. A small "C4G2" badge is allowed.
+- **No real brands.** No real manufacturer logos, badges, emblems or lettering. A small
+  "C4G2" badge is allowed. *Exception (2026-12-02, owner's explicit request):* the hero car's
+  exterior may follow a real sport-sedan reference photo as closely as the procedural surface
+  allows (proportions, slatted grille, lamp and intake shapes, wheels, paint), so long as it is
+  built from scratch and carries no marks of that maker. Other models remain original designs.
 - **Export:** `bpy.ops.export_scene.gltf(export_format='GLB', export_apply=True,
   export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
   export_yup=True)`, no cameras, no lights, plus empties (named `HS_*`) kept as nodes.
