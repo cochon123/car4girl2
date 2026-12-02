@@ -44,7 +44,7 @@ const STROKES = [
     n: 4,
     name: 'Exhaust',
     nick: 'breathe out',
-    color: '#ff86c4',
+    color: '#b8b0a4',
     text: 'The orange exhaust valve opens and the piston pushes the burnt gas out toward the tailpipe. Then the whole thing starts again.',
   },
 ] as const

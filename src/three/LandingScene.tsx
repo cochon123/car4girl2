@@ -1,7 +1,6 @@
 import { Suspense, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Sparkles, Text } from '@react-three/drei'
-import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { EffectComposer, ToneMapping } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { useNavigate } from 'react-router'
 import * as THREE from 'three'
@@ -9,7 +8,7 @@ import { IDLE_RPM, landing, REDLINE_RPM } from '../lib/landingState'
 import { clamp, damp, easeInOutCubic, easeOutCubic, materialsNamed, node, replaceMaterial, rest, smooth, useModel } from '../lib/models'
 import { lerpPaint, makePaintMaterial, PAINTS } from '../lib/paint'
 import { Hotspot } from './Hotspot'
-import { ReflectiveFloor, SoftShadow, StudioEnvironment } from './Studio'
+import { SoftShadow, StudioEnvironment } from './Studio'
 
 type V3 = [number, number, number]
 
@@ -41,16 +40,16 @@ const SPAN = 0.42
 const EXPLODED_YAW = -0.32
 
 const LABELS: { part: string; hs?: string; nudge?: V3; label: string; sub: string; to: string; side?: 'left' | 'right' }[] = [
-  { part: 'Engine', hs: 'HS_Engine', label: 'Engine', sub: 'makes the push', to: '/learn/engine' },
-  { part: 'Battery', hs: 'HS_Battery', label: 'Battery', sub: 'wakes everything up', to: '/learn/under-the-hood' },
-  { part: 'Radiator', nudge: [0, 0.3, 0], label: 'Radiator', sub: 'keeps it cool', to: '/learn/under-the-hood', side: 'left' },
-  { part: 'Wheel_FL', hs: 'HS_Brakes', label: 'Disc brake', sub: 'turns speed into heat', to: '/learn/brakes' },
+  { part: 'Engine', hs: 'HS_Engine', label: 'Engine', sub: 'burns fuel to turn the wheels', to: '/learn/engine' },
+  { part: 'Battery', hs: 'HS_Battery', label: 'Battery', sub: 'starts the car', to: '/learn/under-the-hood' },
+  { part: 'Radiator', nudge: [0, 0.3, 0], label: 'Radiator', sub: 'cools the engine', to: '/learn/under-the-hood', side: 'left' },
+  { part: 'Wheel_FL', hs: 'HS_Brakes', label: 'Disc brake', sub: 'slows the wheel down', to: '/learn/brakes' },
   { part: 'Wheel_RL', nudge: [0, 0.42, 0], label: 'Tire', sub: 'your grip on the road', to: '/learn/tires' },
-  { part: 'Interior', nudge: [0, 0.55, 0.55], label: 'Dashboard', sub: 'the car talking to you', to: '/learn/dashboard', side: 'left' },
-  { part: 'Wheel_RR', nudge: [0, 0.42, 0], label: 'Flat?', sub: 'you can change it', to: '/learn/flat-tire', side: 'left' },
-  { part: 'Exhaust', hs: 'HS_Exhaust', label: 'Exhaust', sub: 'breathes out', to: '/learn/engine', side: 'left' },
+  { part: 'Interior', nudge: [0, 0.55, 0.55], label: 'Dashboard', sub: 'warning lights', to: '/learn/dashboard', side: 'left' },
+  { part: 'Wheel_RR', nudge: [0, 0.42, 0], label: 'Flat tire', sub: 'how to fit the spare', to: '/learn/flat-tire', side: 'left' },
+  { part: 'Exhaust', hs: 'HS_Exhaust', label: 'Exhaust', sub: 'carries fumes out the back', to: '/learn/engine', side: 'left' },
   { part: 'FuelTank', nudge: [0, 0.2, 0], label: 'Fuel tank', sub: 'about 45 litres', to: '/learn/engine' },
-  { part: 'Suspension', hs: 'HS_Suspension', label: 'Suspension', sub: 'eats the bumps', to: '/learn/tires', side: 'left' },
+  { part: 'Suspension', hs: 'HS_Suspension', label: 'Suspension', sub: 'absorbs the bumps', to: '/learn/tires', side: 'left' },
 ]
 
 const v = new THREE.Vector3()
@@ -69,7 +68,7 @@ function HeroCar() {
   const rig = useMemo(() => {
     replaceMaterial(root, 'CarPaint', paintMat)
     for (const m of materialsNamed(root, 'BrakeCaliper')) {
-      m.color.set('#ff3d9a')
+      m.color.set('#de4a22')
       m.roughness = 0.32
     }
     const head = materialsNamed(root, 'HeadlightEmissive')
@@ -146,7 +145,6 @@ function HeroCar() {
     <>
       <group ref={yawGroup}>
         <primitive object={root} />
-        <Turntable />
       </group>
       {rig.labels.map((l) => (
         <FollowLabel key={l.label} obj={l.obj} offset={l.offset}>
@@ -173,7 +171,7 @@ function FollowLabel({ obj, offset, children }: { obj: THREE.Object3D; offset: T
 function ExhaustPop({ anchor }: { anchor: THREE.Object3D | null }) {
   const mesh = useRef<THREE.Mesh>(null)
   const light = useRef<THREE.PointLight>(null)
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb547').multiplyScalar(6), transparent: true, toneMapped: false }), [])
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb547').multiplyScalar(3), transparent: true, toneMapped: false }), [])
   useFrame(() => {
     if (!anchor || !mesh.current || !light.current) return
     const age = (performance.now() - landing.pop) / 1000
@@ -196,74 +194,6 @@ function ExhaustPop({ anchor }: { anchor: THREE.Object3D | null }) {
   )
 }
 
-function Turntable() {
-  const ticks = useMemo(() => {
-    const g = new THREE.BoxGeometry(0.02, 0.004, 0.14)
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff86c4').multiplyScalar(1.6), toneMapped: false })
-    const inst = new THREE.InstancedMesh(g, m, 96)
-    const mtx = new THREE.Matrix4()
-    for (let i = 0; i < 96; i++) {
-      const a = (i / 96) * Math.PI * 2
-      const r = i % 8 === 0 ? 3.42 : 3.38
-      mtx.compose(new THREE.Vector3(Math.sin(a) * r, 0.004, Math.cos(a) * r), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), a), new THREE.Vector3(1, 1, i % 8 === 0 ? 1.8 : 1))
-      inst.setMatrixAt(i, mtx)
-    }
-    return inst
-  }, [])
-  return (
-    <group>
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.003, 0]}>
-        <ringGeometry args={[3.2, 3.24, 160]} />
-        <meshBasicMaterial color={new THREE.Color('#ff3d9a').multiplyScalar(2.4)} toneMapped={false} />
-      </mesh>
-      <primitive object={ticks} />
-    </group>
-  )
-}
-
-function NeonTitle() {
-  const group = useRef<THREE.Group>(null)
-  const fill = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff3d9a').multiplyScalar(2.2), toneMapped: false, transparent: true }), [])
-  const line = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#e9ddff').multiplyScalar(1.4), toneMapped: false, transparent: true }), [])
-  const born = useRef(-1)
-  useFrame((state) => {
-    if (!group.current) return
-    const t = state.clock.elapsedTime
-    if (landing.ready && born.current < 0) born.current = t
-    const since = born.current < 0 ? 0 : t - born.current
-    // neon tubes stutter on, then hum
-    const flick = since < 1.6 ? (Math.sin(since * 47) > 0.2 || since > 1.2 ? 1 : 0.12) * clamp(since * 2, 0, 1) : 1 - (Math.random() < 0.006 ? 0.5 : 0)
-    const fade = 1 - smooth(clamp(landing.hero * 1.15 + landing.explodeS * 2, 0, 1))
-    fill.opacity = fade * flick
-    line.opacity = fade * clamp((since - 0.5) * 2, 0, 1)
-    group.current.position.y = -landing.hero * 1.2
-    group.current.visible = fade > 0.001
-  })
-  return (
-    <group ref={group} position={[0, 0, 0]}>
-      <group position={[-1.2, 0, -4.4]} rotation-y={0.42}>
-        <Text font="/fonts/unbounded-900.woff" fontSize={2.45} letterSpacing={-0.05} position={[0, 3.25, 0]} anchorX="center" anchorY="middle" material={fill}>
-          CAR4
-        </Text>
-        <Text
-          font="/fonts/unbounded-900.woff"
-          fontSize={2.45}
-          letterSpacing={-0.05}
-          position={[0, 1.2, 0]}
-          anchorX="center"
-          anchorY="middle"
-          material={line}
-          fillOpacity={0}
-          strokeWidth={0.035}
-          strokeColor="#f1e6ff"
-        >
-          GIRL2
-        </Text>
-      </group>
-    </group>
-  )
-}
-
 function CameraDirector() {
   const { camera, size } = useThree()
   const born = useRef(-1)
@@ -277,7 +207,7 @@ function CameraDirector() {
     const portrait = aspect < 1.05
     const k = portrait ? 1 + (1.05 / aspect - 1) * 0.85 : 1
     const c = easeInOutCubic(clamp(landing.hero * 0.35 + landing.explodeS * 0.65, 0, 1))
-    const lookY = portrait ? 0.05 : 0.62
+    const lookY = portrait ? -0.75 : 0.62
 
     look.set(0, THREE.MathUtils.lerp(lookY, portrait ? 0.6 : 1.0, c), THREE.MathUtils.lerp(0, 0.15, c))
     goal.set(THREE.MathUtils.lerp(5.0, 6.8, c), THREE.MathUtils.lerp(1.4, 4.6, c), THREE.MathUtils.lerp(6.3, 8.6, c))
@@ -289,6 +219,14 @@ function CameraDirector() {
     const it = born.current < 0 ? 0 : easeOutCubic(clamp((t - born.current) / 2.6, 0, 1))
     goal.lerp(v.set(11, 0.5, 13).multiplyScalar(k), 1 - it)
 
+    // on wide screens the copy sits in the left column: slide the image right so the car isn't behind it
+    const persp = camera as THREE.PerspectiveCamera
+    const shift = portrait ? 0 : -clamp((aspect - 1.05) * 9, 0, 6) * (1 - 0.55 * c)
+    if (Math.abs(persp.filmOffset - shift) > 0.01) {
+      persp.filmOffset = THREE.MathUtils.damp(persp.filmOffset, shift, 4, dt)
+      persp.updateProjectionMatrix()
+    }
+
     camera.position.lerp(goal, 1 - Math.exp(-dt * 3.5))
     lookS.lerp(look, 1 - Math.exp(-dt * 4))
     camera.lookAt(lookS)
@@ -297,28 +235,40 @@ function CameraDirector() {
 }
 
 export function LandingScene({ lowPower = false }: { lowPower?: boolean }) {
+  // A daylight studio: warm paper backdrop, one soft key light, a matte floor. The car is the only thing to look at.
   return (
     <>
-      <color attach="background" args={['#0d0812']} />
-      <fog attach="fog" args={['#0d0812', 13, 32]} />
-      <StudioEnvironment />
-      <ambientLight intensity={0.12} />
-      <spotLight position={[0, 9, 3]} angle={0.55} penumbra={1} intensity={180} castShadow shadow-mapSize={[1024, 1024]} />
-      <spotLight position={[-6, 3, -4]} angle={0.6} penumbra={1} intensity={90} color="#ff3d9a" />
-      <spotLight position={[6, 2.5, -5]} angle={0.6} penumbra={1} intensity={70} color="#7cc8ff" />
+      <color attach="background" args={[BACKDROP]} />
+      <fog attach="fog" args={[BACKDROP, 14, 30]} />
+      <StudioEnvironment intensity={0.9} warm />
+      <hemisphereLight args={['#fff6ea', '#b9ad98', 0.9]} />
+      <directionalLight
+        position={[4, 9, 5]}
+        intensity={2.2}
+        color="#fff3e4"
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-bias={-0.0004}
+      />
       <Suspense fallback={null}>
         <HeroCar />
-        <NeonTitle />
       </Suspense>
-      <ReflectiveFloor resolution={lowPower ? 512 : 1024} />
-      <SoftShadow scale={11} opacity={0.85} />
-      <Sparkles count={lowPower ? 30 : 70} scale={[16, 6, 16]} position={[0, 2.5, 0]} size={2.4} speed={0.25} color="#ff86c4" opacity={0.55} />
+      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[80, 80]} />
+        <meshStandardMaterial color={FLOOR} roughness={0.95} />
+      </mesh>
+      <SoftShadow scale={11} opacity={0.55} />
       <CameraDirector />
       <EffectComposer multisampling={lowPower ? 0 : 4}>
-        <Bloom mipmapBlur intensity={0.8} luminanceThreshold={1} luminanceSmoothing={0.25} />
         <ToneMapping mode={ToneMappingMode.NEUTRAL} />
-        <Vignette darkness={0.6} offset={0.22} />
       </EffectComposer>
     </>
   )
 }
+
+const BACKDROP = '#eee5d6'
+const FLOOR = '#ddd3c2'

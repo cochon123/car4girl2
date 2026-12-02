@@ -200,8 +200,8 @@ function BayModel({ bay, onPick, onViews }: { bay: Bay; onPick: (id: ItemId) => 
           onClick={() => onPick(it.id)}
         />
       ))}
-      <NodeLabel obj={node(root, 'HS_FuseBox')} label="Fuse box" sub="little circuit breakers" dim color="#bba9c6" />
-      <NodeLabel obj={node(root, 'HS_Radiator')} label="Radiator" sub="cools the coolant" dim color="#bba9c6" side="left" />
+      <NodeLabel obj={node(root, 'HS_FuseBox')} label="Fuse box" sub="little circuit breakers" dim color="#b5ac9e" />
+      <NodeLabel obj={node(root, 'HS_Radiator')} label="Radiator" sub="cools the coolant" dim color="#b5ac9e" side="left" />
     </>
   )
 }
@@ -454,7 +454,7 @@ function DipstickReading({ level }: { level: 'ok' | 'low' | 'high' }) {
       <rect x={oilTo} y="29" width={412 - oilTo} height="12" rx="3" fill="#b5771d" opacity="0.9" />
       <rect x="250" y="25" width="80" height="20" fill="none" stroke="#fff" strokeDasharray="3 3" opacity="0.6" />
       {Array.from({ length: 9 }, (_, i) => (
-        <line key={i} x1={254 + i * 9} y1="29" x2={250 + i * 9} y2="41" stroke="#3a2c44" strokeWidth="1.2" />
+        <line key={i} x1={254 + i * 9} y1="29" x2={250 + i * 9} y2="41" stroke="#3d3832" strokeWidth="1.2" />
       ))}
       <text x="250" y="18" fill="#fff" fontSize="12" fontFamily="JetBrains Mono" textAnchor="middle">
         MAX
@@ -462,10 +462,10 @@ function DipstickReading({ level }: { level: 'ok' | 'low' | 'high' }) {
       <text x="330" y="18" fill="#fff" fontSize="12" fontFamily="JetBrains Mono" textAnchor="middle">
         MIN
       </text>
-      <text x="14" y="62" fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono">
+      <text x="14" y="62" fill="#857d70" fontSize="10" fontFamily="JetBrains Mono">
         handle ←
       </text>
-      <text x="406" y="62" fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono" textAnchor="end">
+      <text x="406" y="62" fill="#857d70" fontSize="10" fontFamily="JetBrains Mono" textAnchor="end">
         → tip
       </text>
     </svg>

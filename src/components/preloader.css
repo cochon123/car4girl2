@@ -12,13 +12,13 @@
   left: 0;
   right: 0;
   height: 50.5%;
-  background: var(--ink);
+  background: var(--bg);
   transition: transform 1s var(--ease-out);
 }
 
 .preloader__half--top {
   top: 0;
-  border-bottom: 1px solid rgba(255, 61, 154, 0.5);
+  border-bottom: 1px solid var(--line);
 }
 
 .preloader__half--bottom {
@@ -27,6 +27,7 @@
 
 .preloader__inner {
   position: relative;
+  color: var(--candy);
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -36,9 +37,10 @@
 }
 
 .preloader__label {
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  color: var(--candy-2);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .preloader__hint {

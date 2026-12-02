@@ -4,7 +4,7 @@ import { landing } from '../lib/landingState'
 import { Tach } from './Tach'
 import './preloader.css'
 
-/** "Turning the key": a tachometer that sweeps with the real asset loading progress. */
+/** A tachometer that sweeps with the real asset loading progress. */
 export function Preloader() {
   const { progress, active, total } = useProgress()
   const [gone, setGone] = useState(false)
@@ -42,8 +42,7 @@ export function Preloader() {
       <div className="preloader__half preloader__half--bottom" />
       <div className="preloader__inner">
         <Tach value={(p / 100) * 8} size={220} redline={6.5} />
-        <p className="preloader__label mono">{done ? 'VROOM.' : `IGNITION · ${p}%`}</p>
-        <p className="preloader__hint">Turning the key…</p>
+        <p className="preloader__label">{done ? 'Ready' : `Loading the car · ${p}%`}</p>
       </div>
     </div>
   )

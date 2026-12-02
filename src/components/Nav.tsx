@@ -20,7 +20,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const done = useDone()
-  const inLesson = pathname.startsWith('/learn/')
+  const inLesson = pathname.startsWith('/learn/') || pathname === '/winter'
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -49,6 +49,9 @@ export function Nav() {
             {done.includes(l.slug) && <span className="nav__tick" aria-label="completed">✓</span>}
           </NavLink>
         ))}
+        <NavLink to="/winter" className="nav__item nav__item--winter">
+          <span>Winter tires</span>
+        </NavLink>
       </nav>
     </header>
   )

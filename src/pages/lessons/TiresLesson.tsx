@@ -1,5 +1,6 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router'
 import * as THREE from 'three'
 import { Block, Callout, CameraRig, LessonCanvas, LessonShell, type View } from '../../components/LessonShell'
 import { damp, materialsNamed, node, useModel } from '../../lib/models'
@@ -36,7 +37,7 @@ function WheelModel({ active, onViews }: { active: CodeId | null; onViews: (v: R
   const rig = useMemo(() => {
     const text = materialsNamed(root, 'RubberText')
     text.forEach((m) => (m.userData.c0 = m.color.clone()))
-    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#ff3d9a')
+    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#de4a22')
     return { text, spin: node(root, 'Spin') }
   }, [root])
 
@@ -61,7 +62,7 @@ function WheelModel({ active, onViews }: { active: CodeId | null; onViews: (v: R
     const t = state.clock.elapsedTime
     const glow = active && active !== 'tread' ? 0.6 + 0.4 * Math.sin(t * 4) : 0
     rig.text.forEach((m) => {
-      m.emissive.set('#ff3d9a')
+      m.emissive.set('#de4a22')
       m.emissiveIntensity = damp(m.emissiveIntensity, glow * 0.9, 6, dt)
     })
     if (rig.spin && active === 'tread') rig.spin.rotation.x += dt * 0.25
@@ -183,6 +184,16 @@ export default function TiresLesson() {
         </p>
       </Block>
 
+      <Block title="Winter needs different tires" kicker="Below 7 °C">
+        <p>
+          All-season rubber goes hard in the cold and loses grip. Winter tires stay soft and can stop <strong>up to 30% shorter</strong> just below freezing. Look for the{' '}
+          <strong>mountain with a snowflake</strong> symbol on the sidewall: “M+S” alone is not a winter tire.
+        </p>
+        <Link className="btn btn--candy btn--small" to="/winter">
+          Winter tires near you
+        </Link>
+      </Block>
+
       <Callout tone="warn">
         <strong>Bulges, cracks or a nail?</strong> A bubble on the sidewall means the tire’s structure is damaged and could fail: replace it, don’t patch it. A nail in the main
         tread can often be repaired cheaply.
@@ -229,26 +240,26 @@ function TreadWidget({ depth }: { depth: number }) {
           <stop offset="1" stopColor="#e9a06d" />
         </linearGradient>
       </defs>
-      <rect x="0" y="0" width="380" height={base} fill="#2a2230" />
+      <rect x="0" y="0" width="380" height={base} fill="#2d2924" />
       <circle cx={cx} cy={base + R} r={R} fill="url(#coin)" />
       <circle cx={cx} cy={base + R} r={R - 8} fill="none" stroke="#a8613a" strokeWidth="2" />
       <path d={`M ${cx - 16} ${headTop + 40} C ${cx - 22} ${headTop + 10}, ${cx - 8} ${headTop}, ${cx + 2} ${headTop} C ${cx + 18} ${headTop}, ${cx + 22} ${headTop + 18}, ${cx + 14} ${headTop + 40} Z`} fill="#9a5630" />
-      <rect x="0" y={base} width="380" height={depth * S} fill="#3b3043" opacity="0.93" />
+      <rect x="0" y={base} width="380" height={depth * S} fill="#3d3832" opacity="0.93" />
       {[70, 150, 230, 310].map((x) => (
-        <rect key={x} x={x} y={base} width="6" height={depth * S} fill="#241b2b" />
+        <rect key={x} x={x} y={base} width="6" height={depth * S} fill="#221f1b" />
       ))}
-      <line x1="0" x2="380" y1={surface} y2={surface} stroke="#bba9c6" strokeWidth="1.5" />
+      <line x1="0" x2="380" y1={surface} y2={surface} stroke="#b5ac9e" strokeWidth="1.5" />
       <line x1={cx - 60} x2={cx + 60} y1={headTop} y2={headTop} stroke={visible ? '#ff4d5e' : '#e8cdb9'} strokeDasharray="4 4" />
       <text x={cx + 66} y={headTop + 4} fill={visible ? '#ff4d5e' : '#d9c4b8'} fontSize="11" fontFamily="JetBrains Mono">
         {visible ? 'head visible!' : 'top of the head'}
       </text>
-      <text x="12" y="18" fill="#bba9c6" fontSize="11" fontFamily="JetBrains Mono">
+      <text x="12" y="18" fill="#b5ac9e" fontSize="11" fontFamily="JetBrains Mono">
         tire
       </text>
-      <text x="12" y={Math.max(base + 13, surface - 6)} fill="#bba9c6" fontSize="11" fontFamily="JetBrains Mono">
+      <text x="12" y={Math.max(base + 13, surface - 6)} fill="#b5ac9e" fontSize="11" fontFamily="JetBrains Mono">
         tread
       </text>
-      <text x="12" y={surface + 16} fill="#7f6d8c" fontSize="11" fontFamily="JetBrains Mono">
+      <text x="12" y={surface + 16} fill="#857d70" fontSize="11" fontFamily="JetBrains Mono">
         tread surface
       </text>
     </svg>
@@ -269,21 +280,21 @@ function PressureWidget({ psi }: { psi: number }) {
         <g transform="translate(90 84)">
           <path
             d={`M ${-62} ${0} A 62 62 0 1 1 62 0 L ${62 - flat * 0.25} ${62 - flat * 0.2} Q 0 ${62 - flat * 0.7} ${-62 + flat * 0.25} ${62 - flat * 0.2} Z`}
-            fill="#2a2230"
-            stroke="#5a4a66"
+            fill="#2d2924"
+            stroke="#5a5348"
             strokeWidth="2"
             transform={`scale(${1 + (k - 1) * 0.05} 1)`}
           />
-          <circle r="34" fill="#9a90a6" />
-          <circle r="12" fill="#3b3043" />
-          <line x1="-80" x2="80" y1="64" y2="64" stroke="#7f6d8c" />
-          <text x="0" y="82" fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
+          <circle r="34" fill="#9c9488" />
+          <circle r="12" fill="#3d3832" />
+          <line x1="-80" x2="80" y1="64" y2="64" stroke="#857d70" />
+          <text x="0" y="82" fill="#857d70" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
             side view
           </text>
         </g>
         {/* contact patch, seen from below */}
         <g transform="translate(268 76)">
-          <rect x={-w / 2.6} y={-h / 2} width={w / 1.3} height={h} rx="18" fill="#3b3043" />
+          <rect x={-w / 2.6} y={-h / 2} width={w / 1.3} height={h} rx="18" fill="#3d3832" />
           {state === 'under' && (
             <>
               <rect x={-w / 2.6} y={-h / 2} width={14} height={h} rx="7" fill="#ff4d5e" opacity="0.8" />
@@ -292,7 +303,7 @@ function PressureWidget({ psi }: { psi: number }) {
           )}
           {state === 'over' && <rect x={-12} y={-h / 2} width={24} height={h} rx="10" fill="#ffb547" opacity="0.85" />}
           {state === 'ok' && <rect x={-w / 2.6} y={-h / 2} width={w / 1.3} height={h} rx="18" fill="none" stroke="#4ee38f" strokeWidth="2" />}
-          <text x="0" y={h / 2 + 22} fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
+          <text x="0" y={h / 2 + 22} fill="#857d70" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
             footprint
           </text>
         </g>

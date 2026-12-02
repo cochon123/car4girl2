@@ -8,37 +8,65 @@
 }
 
 :root {
-  --ink: #0d0812;
-  --ink-2: #150d1c;
-  --ink-3: #1f1429;
-  --ink-4: #2b1d38;
-  --line: rgba(255, 236, 248, 0.1);
-  --line-strong: rgba(255, 236, 248, 0.22);
-  --text: #fcf2f8;
-  --muted: #bba9c6;
-  --faint: #7f6d8c;
-  --candy: #ff3d9a;
-  --candy-2: #ff86c4;
-  --candy-deep: #c4136a;
-  --lilac: #a98bff;
-  --sky: #7cc8ff;
-  --lime: #d6ff4f;
-  --amber: #ffb547;
-  --red: #ff4d5e;
-  --green: #4ee38f;
-  --blue: #4f8dff;
+  /* Paper for reading, a dark warm stage for the 3D. One accent: the orange of a dipstick loop. */
+  --bg: #f2ece1;
+  --bg-2: #e9e1d3;
+  --bg-3: #ddd4c3;
+  --text: #1c1a16;
+  --muted: #5a5348;
+  --faint: #686155;
+  --line: rgba(28, 26, 22, 0.13);
+  --line-strong: rgba(28, 26, 22, 0.28);
+  --fill: rgba(28, 26, 22, 0.035);
+  --fill-2: rgba(28, 26, 22, 0.08);
+  --ink: #1c1a16;
+  --paper: #f2ece1;
 
-  --font-display: 'Unbounded', system-ui, sans-serif;
+  --candy: #de4a22;
+  --candy-2: #b33a17;
+  --candy-deep: #9c3013;
+  --teal: #1f6f6b;
+  --lilac: #6c5a9c;
+  --sky: #2f6fd6;
+  --lime: #de4a22;
+  --amber: #c98a00;
+  --red: #c8372b;
+  --green: #2e8b57;
+  --blue: #2f6fd6;
+
+  --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-outline: 'Unbounded Outline', 'Unbounded', system-ui, sans-serif;
 
-  --radius: 18px;
-  --radius-lg: 28px;
+  --radius: 10px;
+  --radius-lg: 14px;
   --gutter: clamp(16px, 4vw, 56px);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+}
+
+/* Dark surfaces: the 3D stages and anything floating over them. */
+.surface-dark {
+  --bg: #191714;
+  --bg-2: #221f1b;
+  --bg-3: #2d2924;
+  --text: #f3ede2;
+  --muted: #b5ac9e;
+  --faint: #857d70;
+  --line: rgba(243, 237, 226, 0.12);
+  --line-strong: rgba(243, 237, 226, 0.26);
+  --fill: rgba(243, 237, 226, 0.05);
+  --fill-2: rgba(243, 237, 226, 0.1);
+  --candy-2: #ff8f63;
+  --amber: #ffb547;
+  --red: #ff5a4e;
+  --green: #4fd18b;
+  --sky: #7cc8ff;
+  --lilac: #b3a3ff;
   color-scheme: dark;
+  color: var(--text);
 }
 
 *,
@@ -54,7 +82,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 17px;
@@ -82,13 +110,13 @@ button {
 
 ::selection {
   background: var(--candy);
-  color: var(--ink);
+  color: var(--paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--candy);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 h1,
@@ -96,9 +124,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 96, 'SOFT' 30;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }
@@ -122,11 +151,11 @@ p {
 
 /* ---------- shared atoms ---------- */
 
+/* Small label above a heading. Sentence case, quiet: it carries information, not decoration. */
 .kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
   color: var(--candy-2);
 }
 
@@ -135,27 +164,26 @@ p {
 }
 
 .btn {
-  --bg: var(--text);
-  --fg: var(--ink);
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
   appearance: none;
   border: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 15px 24px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-display);
+  padding: 14px 22px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.02em;
+  font-size: 15px;
   text-decoration: none;
   white-space: nowrap;
   transition:
-    transform 0.35s var(--ease-spring),
-    box-shadow 0.35s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
     background 0.2s;
   user-select: none;
   -webkit-user-select: none;
@@ -163,42 +191,36 @@ p {
 }
 
 .btn:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px) scale(0.98);
+  transform: translateY(1px);
 }
 
 .btn--candy {
-  --bg: var(--candy);
-  --fg: #1a0510;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
-    0 10px 40px -8px rgba(255, 61, 154, 0.7);
+  --btn-bg: var(--candy);
+  --btn-fg: #fff8f0;
+  box-shadow: 0 2px 0 var(--candy-deep);
 }
 
 .btn--candy:hover {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
-    0 14px 60px -6px rgba(255, 61, 154, 0.9);
+  box-shadow: 0 3px 0 var(--candy-deep);
 }
 
 .btn--ghost {
-  --bg: rgba(255, 255, 255, 0.06);
-  --fg: var(--text);
-  box-shadow: 0 0 0 1px var(--line-strong) inset;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  box-shadow: 0 0 0 1.5px var(--line-strong) inset;
 }
 
 .btn--ghost:hover {
-  --bg: rgba(255, 255, 255, 0.12);
+  --btn-bg: var(--fill-2);
 }
 
 .btn--small {
-  padding: 10px 16px;
-  font-size: 12px;
+  padding: 9px 14px;
+  font-size: 13px;
 }
 
 .btn[disabled] {
@@ -211,22 +233,26 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 6px;
   border: 1px solid var(--line-strong);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill);
 }
 
+/* A solid card. (Name kept from the old frosted-glass panels.) */
 .glass {
-  background: linear-gradient(180deg, rgba(36, 22, 48, 0.78), rgba(20, 12, 28, 0.82));
+  background: var(--bg-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(28, 26, 22, 0.45);
+}
+
+.surface-dark .glass {
+  background: rgba(34, 31, 27, 0.92);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
 .range {
@@ -241,13 +267,13 @@ p {
 .range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--candy) var(--fill, 50%), rgba(255, 255, 255, 0.12) var(--fill, 50%));
+  background: linear-gradient(90deg, var(--candy) var(--fill, 50%), var(--fill-2) var(--fill, 50%));
 }
 
 .range::-moz-range-track {
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--fill-2);
 }
 
 .range::-moz-range-progress {
@@ -262,16 +288,15 @@ p {
   height: 22px;
   margin-top: -8px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--bg);
   border: 4px solid var(--candy);
-  box-shadow: 0 4px 14px rgba(255, 61, 154, 0.6);
 }
 
 .range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--bg);
   border: 4px solid var(--candy);
 }
 

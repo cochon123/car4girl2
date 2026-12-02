@@ -12,13 +12,13 @@ export type Paint = {
 }
 
 export const PAINTS: Paint[] = [
-  { id: 'chameleon', name: 'Chameleon', swatch: 'conic-gradient(from 200deg, #ff3d9a, #a98bff, #3de0ff, #8cff9a, #ff3d9a)', color: '#3a1a52', metalness: 0.85, roughness: 0.28, iridescence: 1 },
-  { id: 'bubblegum', name: 'Bubblegum', swatch: '#ff5fa8', color: '#ff4f9e', metalness: 0.35, roughness: 0.32, iridescence: 0.25 },
-  { id: 'cherry', name: 'Cherry Bomb', swatch: '#d8143a', color: '#b30c2c', metalness: 0.55, roughness: 0.3, iridescence: 0.1 },
-  { id: 'lilac', name: 'Lilac Chrome', swatch: '#b9a6ff', color: '#b6a2ff', metalness: 0.95, roughness: 0.18, iridescence: 0.55 },
-  { id: 'mint', name: 'Mint Condition', swatch: '#8ff0c8', color: '#7fe8c0', metalness: 0.3, roughness: 0.3, iridescence: 0.2 },
-  { id: 'midnight', name: 'Midnight', swatch: '#1b2550', color: '#121a3d', metalness: 0.7, roughness: 0.3, iridescence: 0.35 },
-  { id: 'pearl', name: 'Pearl', swatch: '#f4efe9', color: '#efe9e2', metalness: 0.2, roughness: 0.25, iridescence: 0.6 },
+  { id: 'rust', name: 'Burnt orange', swatch: '#c4521f', color: '#b8481a', metalness: 0.45, roughness: 0.32, iridescence: 0 },
+  { id: 'sage', name: 'Sage', swatch: '#8b9a7e', color: '#7d8c70', metalness: 0.3, roughness: 0.38, iridescence: 0 },
+  { id: 'rose', name: 'Dusty rose', swatch: '#c98a8a', color: '#c07a7c', metalness: 0.4, roughness: 0.34, iridescence: 0.05 },
+  { id: 'navy', name: 'Navy', swatch: '#24324f', color: '#1c2a45', metalness: 0.6, roughness: 0.3, iridescence: 0 },
+  { id: 'white', name: 'Glacier white', swatch: '#efede8', color: '#e8e6e1', metalness: 0.1, roughness: 0.3, iridescence: 0 },
+  { id: 'silver', name: 'Silver', swatch: '#a9adb1', color: '#9ea2a6', metalness: 0.85, roughness: 0.28, iridescence: 0 },
+  { id: 'black', name: 'Black', swatch: '#1e1d1c', color: '#141414', metalness: 0.55, roughness: 0.25, iridescence: 0 },
 ]
 
 export function makePaintMaterial(p: Paint) {
@@ -32,7 +32,7 @@ export function makePaintMaterial(p: Paint) {
     iridescence: p.iridescence,
     iridescenceIOR: 1.8,
     iridescenceThicknessRange: [180, 760],
-    envMapIntensity: 1.25,
+    envMapIntensity: 1.1,
   })
   return m
 }

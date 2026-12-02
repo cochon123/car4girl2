@@ -34,16 +34,16 @@ export const MYTHS = [
 ]
 
 export const GLOSSARY: { word: string; say: string; def: string; lesson?: string }[] = [
-  { word: 'Torque', say: 'tork', def: 'Twisting force. It is the shove that pushes you into your seat when you pull away from a light.', lesson: 'engine' },
-  { word: 'Horsepower', say: 'how hard, how fast', def: 'How quickly the engine can do work. Torque gets you moving; horsepower keeps you pulling hard at high speed.', lesson: 'engine' },
+  { word: 'Torque', say: 'twist', def: 'Twisting force. It is the shove that pushes you into your seat when you pull away from a light.', lesson: 'engine' },
+  { word: 'Horsepower', say: 'hp', def: 'How quickly the engine can do work. Torque gets you moving; horsepower keeps you pulling hard at high speed.', lesson: 'engine' },
   { word: 'RPM', say: 'revs', def: 'Revolutions per minute: how many times the crankshaft spins each minute. A typical idle is 700 to 900.', lesson: 'engine' },
-  { word: 'Dipstick', say: 'the yellow loop', def: 'A long metal blade that shows how much oil is in the engine. Usually has a bright yellow or orange handle.', lesson: 'under-the-hood' },
+  { word: 'Dipstick', say: 'oil dipstick', def: 'A long metal blade that shows how much oil is in the engine. Usually has a bright yellow or orange handle.', lesson: 'under-the-hood' },
   { word: 'Coolant', say: 'antifreeze', def: 'A water and antifreeze mix that carries heat from the engine to the radiator. Never open its cap when the engine is hot.', lesson: 'under-the-hood' },
-  { word: 'Alternator', say: 'the charger', def: 'A small generator spun by the engine’s belt. It recharges the battery and powers everything while you drive.', lesson: 'under-the-hood' },
+  { word: 'Alternator', say: 'alt', def: 'A small generator spun by the engine’s belt. It recharges the battery and powers everything while you drive.', lesson: 'under-the-hood' },
   { word: 'Tread', say: 'the grooves', def: 'The patterned rubber that grips the road and channels water away so you don’t aquaplane.', lesson: 'tires' },
-  { word: 'Alignment', say: 'wheel angles', def: 'The angles your wheels point at. If the car drifts or the steering wheel sits crooked on a straight road, ask for an alignment.', lesson: 'tires' },
+  { word: 'Alignment', say: 'tracking', def: 'The angles your wheels point at. If the car drifts or the steering wheel sits crooked on a straight road, ask for an alignment.', lesson: 'tires' },
   { word: 'ABS', say: 'anti-lock brakes', def: 'Stops the wheels locking up under hard braking, so you can still steer. That buzzing in the pedal is normal.', lesson: 'brakes' },
-  { word: 'Transmission', say: 'the gearbox', def: 'It swaps gears so the engine can stay in a comfortable RPM range whether you are crawling or cruising.' },
-  { word: 'Hybrid', say: 'gas + electric', def: 'A car with a petrol engine and an electric motor with its own battery. They take turns or team up to save fuel.' },
+  { word: 'Transmission', say: 'gearbox', def: 'It swaps gears so the engine can stay in a comfortable RPM range whether you are crawling or cruising.' },
+  { word: 'Hybrid', say: 'HEV', def: 'A car with a gas engine and an electric motor with its own battery. They take turns or team up to save fuel.' },
   { word: 'Lug nuts', say: 'wheel nuts', def: 'The five (sometimes four or six) nuts that hold a wheel on. Loosen them in a star pattern, tighten them the same way.', lesson: 'flat-tire' },
 ]
