@@ -54,12 +54,12 @@ Coordinates in the manifest are **three.js world coordinates** (Y-up, after expo
 
 ## 1. `public/models/car.glb` — the hero car
 
-An original, friendly-but-sporty modern compact hatchback (think: confident, rounded,
-premium; short overhangs, wide stance, big wheels for its size). It is the star of the
-landing page: it spins on a turntable, it is shown with a colour-shifting paint, and it
-**explodes into its parts** as the user scrolls.
+An original, low and wide sport fastback (a five-door with a roof-hinged hatch): long hood,
+short front overhang, fast roofline, big wheels filling the arches. Premium-sport-sedan character
+without copying any real car. It is the star of the landing page: it spins on a turntable, it is
+shown with a user-picked paint, and it **explodes into its parts** as the user scrolls.
 
-- Size about 4.10 m long, 1.80 m wide, 1.45 m tall, wheelbase about 2.60 m.
+- Size about 4.43 m long, 1.83 m wide, 1.41 m tall, wheelbase about 2.89 m (keep under 4.7 m: the landing camera assumes a compact car).
 - Front of the car points to **+Z** (three.js). Ground contact at `y = 0`. Centered on
   `x = 0`, and the midpoint between the axles at `z = 0`.
 - Budget: ≤ 200k triangles, ≤ 6 MB `.glb`.
