@@ -12,7 +12,7 @@ def P(x, f, h):
 
 # ------------------------------------------------------------------ materials
 MAT_DEF = {
-    'CarPaint':          dict(base=(0.60, 0.030, 0.034), metal=0.60, rough=0.22, coat=1.0, coat_rough=0.02),
+    'CarPaint':          dict(base=(0.46, 0.018, 0.022), metal=0.55, rough=0.20, coat=1.0, coat_rough=0.015),
     'Glass':             dict(base=(0.015, 0.025, 0.030), metal=0.0, rough=0.045, alpha=0.38, ior=1.5),
     'Chrome':            dict(base=(0.92, 0.92, 0.94), metal=1.0, rough=0.07),
     'TrimBlack':         dict(base=(0.008, 0.008, 0.010), metal=0.0, rough=0.12, coat=0.6, coat_rough=0.05),

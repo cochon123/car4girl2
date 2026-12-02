@@ -1,7 +1,7 @@
 {
   "file": "public/models/car.glb",
-  "triangles": 181211,
-  "bytes": 742904,
+  "triangles": 182431,
+  "bytes": 748164,
   "nodes": {
     "Battery": {
       "pivot": [
@@ -14,7 +14,7 @@
     "Body": {
       "pivot": [
         0.0,
-        0.77679,
+        0.773,
         0.01003
       ],
       "notes": "centre of the painted shell; mirrors, bumpers, grille, fuel-flap ring and pinch-weld flanges are part of it"
@@ -29,9 +29,9 @@
     },
     "Door_FL": {
       "pivot": [
-        0.87531,
-        0.72812,
-        0.48102
+        0.87611,
+        0.80543,
+        0.48101
       ],
       "open": {
         "axis": "y",
@@ -41,9 +41,9 @@
     },
     "Door_FR": {
       "pivot": [
-        -0.87531,
-        0.72812,
-        0.48102
+        -0.87611,
+        0.80543,
+        0.48101
       ],
       "open": {
         "axis": "y",
@@ -53,8 +53,8 @@
     },
     "Door_RL": {
       "pivot": [
-        0.8744,
-        0.78732,
+        0.87467,
+        0.85675,
         -0.40799
       ],
       "open": {
@@ -65,8 +65,8 @@
     },
     "Door_RR": {
       "pivot": [
-        -0.8744,
-        0.78732,
+        -0.87467,
+        0.85675,
         -0.40799
       ],
       "open": {
@@ -102,7 +102,7 @@
     "Glass": {
       "pivot": [
         0.0,
-        1.13199,
+        1.1637,
         -0.49
       ],
       "notes": "windshield + both quarter windows with black frames"
@@ -110,8 +110,8 @@
     "Hatch": {
       "pivot": [
         -0.0,
-        1.32349,
-        -1.25983
+        1.31025,
+        -1.2601
       ],
       "notes": "hinge at the roof; open = rotation about local +X (rear edge up)",
       "open": {
@@ -123,16 +123,16 @@
     "Headlights": {
       "pivot": [
         -4e-05,
-        0.69267,
-        1.95582
+        0.69511,
+        1.92867
       ],
       "notes": "both lamp units (dark lamp pockets, projector rings and glass; LED blades use HeadlightEmissive)"
     },
     "Hood": {
       "pivot": [
         -0.0,
-        0.90584,
-        0.73599
+        0.97673,
+        0.73595
       ],
       "notes": "hinge line at the cowl; open = rotation about local -X",
       "open": {
@@ -167,9 +167,9 @@
     },
     "Taillights": {
       "pivot": [
-        0.00023,
-        0.77542,
-        -2.08432
+        4e-05,
+        0.77501,
+        -2.06632
       ],
       "notes": "full-width linking LED and separate wraparound blades"
     },
@@ -244,14 +244,14 @@
       -2.199
     ],
     "HS_Fuel": [
-      -0.92001,
-      0.80824,
-      -1.48999
+      -0.91926,
+      0.87734,
+      -1.4902
     ],
     "HS_Headlights": [
-      0.70451,
-      0.71441,
-      2.05776
+      0.70407,
+      0.71364,
+      1.99554
     ],
     "HS_JackPoint_FL": [
       0.84314,
@@ -295,8 +295,8 @@
     "wheelX": 0.793,
     "length": 4.43,
     "widthWithMirrors": 2.114,
-    "bodyWidth": 1.839,
-    "height": 1.41,
+    "bodyWidth": 1.852,
+    "height": 1.402,
     "gap": 0.006
   },
   "deviations": [

@@ -56,9 +56,9 @@ def build_front_trim(body_proj, body):
         part.tube(path, radius, material, seg=6, caps=True, rz=rz)
 
     # Wide, low trapezoid opening (wider at the top, corners rounded) filled with vertical metal slats.
-    grille = ct.smooth_poly([(-0.395, 0.655), (0.395, 0.655), (0.452, 0.628), (0.438, 0.560),
-                             (0.392, 0.492), (0.350, 0.476), (-0.350, 0.476), (-0.392, 0.492),
-                             (-0.438, 0.560), (-0.452, 0.628)], 4)
+    grille = ct.smooth_poly([(-0.395, 0.690), (0.395, 0.690), (0.455, 0.662), (0.440, 0.590),
+                             (0.393, 0.514), (0.350, 0.492), (-0.350, 0.492), (-0.393, 0.514),
+                             (-0.440, 0.590), (-0.455, 0.662)], 4)
     ct.cut_opening(body, body_proj, grille, depth=0.073, inset=0.016)
     ct.bezel(trim, body_proj, ct.offset_poly(grille, -0.003), +1, 0.001, 0.0034, 'TrimBlack', step=0.014)
     slat_border = ct.offset_poly(grille, 0.014)
@@ -73,7 +73,7 @@ def build_front_trim(body_proj, body):
             h = np.linspace(min(hs), max(hs), 1 + max(2, int((max(hs) - min(hs)) / 0.02)))
             line(trim, zip(np.full_like(h, x), h), -0.032, 0.0034, 'Chrome')
     # a dark cross-bar behind the slats keeps them readable against the cavity
-    for h in (0.528, 0.600):
+    for h in (0.556, 0.632):
         line(trim, [(x, h) for x in np.linspace(-0.405, 0.405, 24)], -0.040, 0.0042, 'TrimBlack')
 
     # No centre light bar. Dark jewel pockets rise into the fenders and taper at both tips.
