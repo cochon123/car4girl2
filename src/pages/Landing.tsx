@@ -10,6 +10,7 @@ import { LESSONS } from '../content/lessons'
 import { GLOSSARY, MYTHS } from '../content/landing'
 import { IDLE_RPM, landing } from '../lib/landingState'
 import { preloadModel } from '../lib/models'
+import { parsePostal } from '../lib/postal'
 import { PAINTS } from '../lib/paint'
 import { useDone } from '../lib/progress'
 import { LandingScene } from '../three/LandingScene'
@@ -288,8 +289,9 @@ function WinterTeaser() {
         className="wteaser__form"
         onSubmit={(e) => {
           e.preventDefault()
-          // router state, not the URL: the postal code never reaches a server log
-          navigate('/winter', { state: { fsa: code } })
+          // Hand over only the validated first three characters, in router state rather than the URL.
+          const place = parsePostal(code)
+          navigate('/winter', { state: place.kind === 'ok' ? { fsa: place.fsa } : null })
         }}
       >
         <label htmlFor="wteaser-code">Your postal code</label>
@@ -372,7 +374,7 @@ function FinalCta() {
           <Link to="/learn/under-the-hood" className="btn btn--candy">
             Open the hood check
           </Link>
-          <Link to="/learn/winter-tires" className="btn btn--ghost">
+          <Link to="/winter" className="btn btn--ghost">
             Winter tires near you
           </Link>
         </div>

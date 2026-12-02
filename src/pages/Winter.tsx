@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Footer } from '../components/Footer'
-import { EXTRA_COSTS, PRICES, PRICES_CHECKED, SHOPS, SIZES, SOURCES, STARTING_AT, type Quadrant, type Source } from '../content/winter'
+import { EXTRA_COSTS, PRICES, SHOPS, SIZES, SOURCES, STARTING_AT, type Quadrant, type Source } from '../content/winter'
 import { loadFsa, parsePostal, saveFsa, type Place } from '../lib/postal'
 import './winter.css'
 
@@ -23,8 +23,10 @@ export default function Winter() {
     }
   }, [])
 
+  // Turning Remember off forgets the code; while it is on, only a valid code replaces the saved one.
   useEffect(() => {
-    saveFsa(remember && ok ? ok.fsa : null)
+    if (!remember) saveFsa(null)
+    else if (ok) saveFsa(ok.fsa)
   }, [remember, ok])
 
   return (
@@ -51,7 +53,8 @@ export default function Winter() {
             </div>
           ) : (
             <p className="muted">
-              Only Quebec requires them everywhere, and British Columbia requires them on most highways. Add your postal code above to see the rule where you live.
+              Quebec requires them on cars registered there, and British Columbia requires them on most highways. Add your postal code above to see the rule where you
+              live.
             </p>
           )}
         </Section>
@@ -279,7 +282,7 @@ function Prices({ outside }: { outside: boolean }) {
       <div className="ptable-wrap">
         <table className="ptable">
           <caption>
-            Cheapest first. Per tire in CAD, before installation and GST. Checked {longDate(PRICES_CHECKED)}.
+            The lowest prices we could verify at Calgary stores, cheapest first. Per tire in CAD, before installation and GST.
           </caption>
           <thead>
             <tr>
@@ -298,7 +301,7 @@ function Prices({ outside }: { outside: boolean }) {
               <tr key={r.model + r.seller}>
                 <td>
                   <strong>{r.model}</strong>
-                  {i === 0 && <span className="tag">cheapest</span>}
+                  {i === 0 && <span className="tag">lowest we found</span>}
                   {r.exact && <span className="sub mono">{r.exact} (light truck)</span>}
                   {r.note && <span className="sub">{r.note}</span>}
                 </td>
@@ -306,9 +309,12 @@ function Prices({ outside }: { outside: boolean }) {
                   <a href={r.source.url} target="_blank" rel="noreferrer">
                     {r.seller}
                   </a>
-                  <span className="sub">{r.where === 'calgary' ? 'Calgary, SW and NE stores' : 'Online, plus installation'}</span>
+                  <span className="sub">Calgary, SW and NE stores · checked {longDate(r.updated)}</span>
                 </td>
-                <td className="num mono">{money(r.perTire)}</td>
+                <td className="num mono">
+                  {money(r.perTire)}
+                  <span className="sub only-narrow">{money(r.perTire * 4)} for 4</span>
+                </td>
                 <td className="num mono">{money(r.perTire * 4)}</td>
               </tr>
             ))}
@@ -316,8 +322,8 @@ function Prices({ outside }: { outside: boolean }) {
         </table>
       </div>
       <p className="muted small">
-        Prince Tires last updated its list on {longDate('2026-11-04')}. Online prices were read on {longDate(PRICES_CHECKED)}. 4tires.ca ships from Quebec, so add
-        shipping and about $30 a tire to have a Calgary shop mount them. None of these are quotes.
+        Prices change with stock, so none of these are quotes. We couldn’t check Costco, Canadian Tire, Fountain Tire or Walmart, so a cheaper set may exist. Online
+        sellers we found don’t ship to Alberta.
       </p>
 
       <h3 className="wsub">Starting prices, any size</h3>
@@ -398,8 +404,11 @@ function SymbolArt() {
 /** A strip of months with the Calgary winter tire season marked, and today. */
 function Season() {
   const months = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']
-  // position in "months since Aug 1" for a given date
-  const pos = (m: number, d: number) => ((m - 7 + 12) % 12) + (d - 1) / 30
+  // position in "months since Aug 1", using each month's real length
+  const pos = (m: number, d: number) => {
+    const days = new Date(2026, m + 1, 0).getDate()
+    return ((m - 7 + 12) % 12) + (d - 1) / days
+  }
   const now = new Date()
   const today = pos(now.getMonth(), now.getDate())
   const on = pos(9, 15) // Oct 15
@@ -410,7 +419,7 @@ function Season() {
       <div className="season__band" style={{ left: pct(on), width: pct(off - on) }}>
         <span>Winter tires on</span>
       </div>
-      <div className="season__today" style={{ left: pct(today) }}>
+      <div className={`season__today ${today > 10.5 ? 'season__today--end' : ''}`} style={{ left: pct(today) }}>
         <span>today</span>
       </div>
       <div className="season__months">

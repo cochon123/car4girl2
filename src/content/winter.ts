@@ -17,8 +17,9 @@ export const SOURCES = {
   ratesca: { label: 'rates.ca', url: 'https://rates.ca/guides/car-insurance/winter-tire-car-insurance-discount' },
   prince: { label: 'Prince Tires, Calgary', url: 'https://princetires.ca/blogs/news/best-winter-tires-calgary-2027' },
   kal: { label: 'Kal Tire', url: 'https://www.kaltire.com/en/tires/winter-tires/' },
-  fourtires: { label: '4tires.ca', url: 'https://www.4tires.ca/search/tires/winter/205-55-R16' },
   postal: { label: 'Canadian postal codes: T', url: 'https://en.wikipedia.org/wiki/List_of_postal_codes_of_Canada:_T' },
+  princeShop: { label: 'Prince Tires, Calgary', url: 'https://princetires.ca/pages/winter-tires-calgary' },
+  banff: { label: 'Parks Canada', url: 'https://parks.canada.ca/pn-np/ab/banff/securite-safety/conduite-driving' },
 } satisfies Record<string, Source>
 
 // ------------------------------------------------------------------ provinces
@@ -36,8 +37,9 @@ export type ProvinceRule = {
 const QC: ProvinceRule = {
   name: 'Quebec',
   required: true,
-  verdict: 'Required by law from December 1 to March 15.',
-  detail: 'All four tires must be winter tires with the mountain-and-snowflake symbol (studded tires also count). Studs are allowed from October 15 to May 1.',
+  verdict: 'Required by law from December 1 to March 15 on cars registered in Quebec.',
+  detail:
+    'The rule also covers rental cars in Quebec. All four tires must carry the mountain-and-snowflake symbol, or be studded (studs are allowed October 15 to May 1). The fine is $200 to $300.',
   source: SOURCES.saaq,
 }
 const ON: ProvinceRule = {
@@ -52,8 +54,8 @@ export const PROVINCES: Record<string, ProvinceRule> = {
     name: 'Alberta',
     verdict: 'Not required by law in Alberta.',
     detail:
-      'Some insurers give a small discount (often 2 to 5%) if you tell them you have winter tires, so ask yours. Banff and Jasper national parks require winter tires or chains from November 1 to March 31.',
-    source: SOURCES.ratesca,
+      'Some insurers give a small discount (often 2 to 5%) if you tell them you have winter tires, so ask yours. In Banff National Park, the Icefields Parkway (Hwy 93 North) and Hwy 93 South need snow tires or chains from November 1 to March 31, and any other time they are covered in snow or ice.',
+    source: SOURCES.banff,
   },
   V: {
     name: 'British Columbia',
@@ -99,7 +101,7 @@ export const CALGARY_FSA: Record<string, { quadrants: Quadrant[]; places: string
   T2C: { quadrants: ['SE'], places: 'Lynnwood Ridge, Ogden, Foothills Industrial' },
   T2E: { quadrants: ['NE'], places: 'Bridgeland, Greenview, the airport' },
   T2G: { quadrants: ['SE', 'SW'], places: 'Inglewood, Chinatown, Victoria Park' },
-  T2H: { quadrants: ['SE'], places: 'Highfield, Burns Industrial' },
+  T2H: { quadrants: ['SE', 'SW'], places: 'Highfield, Burns Industrial, Chinook' },
   T2J: { quadrants: ['SE'], places: 'Queensland, Lake Bonavista, Willow Park, Acadia' },
   T2K: { quadrants: ['NW', 'NE'], places: 'Thorncliffe, Tuxedo Park' },
   T2L: { quadrants: ['NW'], places: 'Brentwood, Collingwood, Nose Hill' },
@@ -111,7 +113,7 @@ export const CALGARY_FSA: Record<string, { quadrants: Quadrant[]; places: string
   T2T: { quadrants: ['SW'], places: 'Altadore, Bankview, Richmond' },
   T2V: { quadrants: ['SW'], places: 'Oakridge, Haysboro, Kingsland' },
   T2W: { quadrants: ['SW'], places: 'Braeside, Cedarbrae, Woodbine' },
-  T2X: { quadrants: ['SE'], places: 'Midnapore, Sundance' },
+  T2X: { quadrants: ['SE', 'SW'], places: 'Midnapore, Sundance, Silverado' },
   T2Y: { quadrants: ['SW'], places: 'Millrise, Somerset, Bridlewood, Evergreen' },
   T2Z: { quadrants: ['SE'], places: 'Douglas Glen, McKenzie Lake, Copperfield' },
   T3A: { quadrants: ['NW'], places: 'Dalhousie, Edgemont, Hamptons' },
@@ -125,7 +127,7 @@ export const CALGARY_FSA: Record<string, { quadrants: Quadrant[]; places: string
   T3L: { quadrants: ['NW'], places: 'Tuscany, Scenic Acres' },
   T3M: { quadrants: ['SE'], places: 'Cranston, Auburn Bay, Mahogany' },
   T3N: { quadrants: ['NE'], places: 'northeast Calgary' },
-  T3P: { quadrants: ['NW'], places: 'Symons Valley' },
+  T3P: { quadrants: ['NW', 'NE'], places: 'Symons Valley, Livingston' },
   T3R: { quadrants: ['NW'], places: 'northwest Calgary' },
   T3S: { quadrants: ['SE'], places: 'southeast Calgary' },
 }
@@ -191,7 +193,7 @@ export type Price = {
   exact?: string
   perTire: number
   seller: string
-  where: 'calgary' | 'online'
+  where: 'calgary'
   /** When the seller last updated the price, if they say. */
   updated: string
   note?: string
@@ -211,23 +213,11 @@ export const PRICES: Price[] = [
   { model: 'Bridgestone Blizzak IcePeak', size: '265/70R17', perTire: 302.99, seller: 'Prince Tires', where: 'calgary', updated: '2026-11-04', source: SOURCES.prince },
   { model: 'Toyo Open Country WLT1', size: '265/70R17', exact: 'LT265/70R17', perTire: 304.99, seller: 'Prince Tires', where: 'calgary', updated: '2026-11-04', source: SOURCES.prince },
   { model: 'Firestone Winterforce LT', size: '265/70R17', exact: 'LT265/70R17', perTire: 334.99, seller: 'Prince Tires', where: 'calgary', updated: '2026-11-04', source: SOURCES.prince },
-  // 4tires.ca: online, ships from Quebec. You pay a local shop to mount them.
-  {
-    model: 'Zeta ZMAX Ice Pioneer 868',
-    size: '205/55R16',
-    perTire: 71.99,
-    seller: '4tires.ca',
-    where: 'online',
-    updated: '2026-12-01',
-    note: 'Budget import brand with few independent tests.',
-    source: SOURCES.fourtires,
-  },
-  { model: 'Praxent Frostora PW', size: '205/55R16', perTire: 74.99, seller: '4tires.ca', where: 'online', updated: '2026-12-01', note: 'Budget import brand with few independent tests.', source: SOURCES.fourtires },
-  { model: 'Westlake SW606', size: '205/55R16', perTire: 94.6, seller: '4tires.ca', where: 'online', updated: '2026-12-01', source: SOURCES.fourtires },
-  { model: 'Sailun Ice Blazer WSL2', size: '205/55R16', perTire: 103.71, seller: '4tires.ca', where: 'online', updated: '2026-12-01', source: SOURCES.fourtires },
-  { model: 'Hankook Winter i*cept iZ3', size: '205/55R16', perTire: 152.33, seller: '4tires.ca', where: 'online', updated: '2026-12-01', source: SOURCES.fourtires },
-  { model: 'Firestone Winterforce 2', size: '205/55R16', perTire: 169.99, seller: '4tires.ca', where: 'online', updated: '2026-12-01', source: SOURCES.fourtires },
-  { model: 'Michelin X-Ice Snow+', size: '205/55R16', perTire: 237.95, seller: '4tires.ca', where: 'online', updated: '2026-12-01', source: SOURCES.fourtires },
+  // Prince Tires store page, in-stock lowest price per size, read 2026-12-01 ("prices change with stock").
+  { model: 'Haida HD617', size: '205/55R16', perTire: 81.25, seller: 'Prince Tires', where: 'calgary', updated: '2026-12-01', note: 'Budget import brand with few independent tests.', source: SOURCES.princeShop },
+  { model: 'Haida HD617', size: '225/65R17', perTire: 110.0, seller: 'Prince Tires', where: 'calgary', updated: '2026-12-01', note: 'Budget import brand with few independent tests.', source: SOURCES.princeShop },
+  { model: 'Haida HD617', size: '265/70R17', perTire: 137.5, seller: 'Prince Tires', where: 'calgary', updated: '2026-12-01', note: 'Budget import brand. Not listed as LT (light truck): if you tow or haul often, ask about LT tires.', source: SOURCES.princeShop },
+  { model: 'Tracmax X-Privilo S550', size: '265/70R17', exact: 'LT265/70R17', perTire: 189.99, seller: 'Prince Tires', where: 'calgary', updated: '2026-12-01', note: 'Budget import brand.', source: SOURCES.princeShop },
 ]
 
 /** "From" prices that are not tied to a size: useful as a floor, not as a quote. */

@@ -315,6 +315,11 @@
   border-left: 2px solid var(--candy);
 }
 
+.season__today.season__today--end span {
+  left: auto;
+  right: 6px;
+}
+
 .season__today span {
   position: absolute;
   top: -2px;
@@ -438,6 +443,10 @@
   font-weight: 600;
 }
 
+.only-narrow {
+  display: none !important;
+}
+
 .sub {
   display: block;
   font-size: 13px;
@@ -514,6 +523,9 @@
   .ptable th:nth-child(4),
   .ptable td:nth-child(4) {
     display: none;
+  }
+  .only-narrow {
+    display: block !important;
   }
   .plist li {
     flex-direction: column;
