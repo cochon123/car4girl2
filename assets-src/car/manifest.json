@@ -1,0 +1,313 @@
+{
+  "file": "public/models/car.glb",
+  "triangles": 181211,
+  "bytes": 742904,
+  "nodes": {
+    "Battery": {
+      "pivot": [
+        0.45024,
+        0.51729,
+        1.39585
+      ],
+      "notes": "12 V battery with red + / black - terminals, cables and tray"
+    },
+    "Body": {
+      "pivot": [
+        0.0,
+        0.77679,
+        0.01003
+      ],
+      "notes": "centre of the painted shell; mirrors, bumpers, grille, fuel-flap ring and pinch-weld flanges are part of it"
+    },
+    "Chassis": {
+      "pivot": [
+        0.0,
+        0.4925,
+        -0.0
+      ],
+      "notes": "floor pan, rails, cross-members, front subframe, steering rack, bumper beams"
+    },
+    "Door_FL": {
+      "pivot": [
+        0.87531,
+        0.72812,
+        0.48102
+      ],
+      "open": {
+        "axis": "y",
+        "sign": -1,
+        "maxDeg": 60
+      }
+    },
+    "Door_FR": {
+      "pivot": [
+        -0.87531,
+        0.72812,
+        0.48102
+      ],
+      "open": {
+        "axis": "y",
+        "sign": 1,
+        "maxDeg": 60
+      }
+    },
+    "Door_RL": {
+      "pivot": [
+        0.8744,
+        0.78732,
+        -0.40799
+      ],
+      "open": {
+        "axis": "y",
+        "sign": -1,
+        "maxDeg": 60
+      }
+    },
+    "Door_RR": {
+      "pivot": [
+        -0.8744,
+        0.78732,
+        -0.40799
+      ],
+      "open": {
+        "axis": "y",
+        "sign": 1,
+        "maxDeg": 60
+      }
+    },
+    "Engine": {
+      "pivot": [
+        -0.09554,
+        0.492,
+        1.29449
+      ],
+      "notes": "transverse inline-4 with intake manifold, exhaust manifold, belt + pulleys, gearbox bell housing"
+    },
+    "Exhaust": {
+      "pivot": [
+        -0.14845,
+        0.28211,
+        -0.56758
+      ],
+      "notes": "downpipe, catalytic converter, resonator, muffler, polished tailpipe (right of centre, rear)"
+    },
+    "FuelTank": {
+      "pivot": [
+        -0.2034,
+        0.53,
+        -0.74143
+      ],
+      "notes": "saddle tank under the rear seats + filler neck up to the right-rear fuel flap"
+    },
+    "Glass": {
+      "pivot": [
+        0.0,
+        1.13199,
+        -0.49
+      ],
+      "notes": "windshield + both quarter windows with black frames"
+    },
+    "Hatch": {
+      "pivot": [
+        -0.0,
+        1.32349,
+        -1.25983
+      ],
+      "notes": "hinge at the roof; open = rotation about local +X (rear edge up)",
+      "open": {
+        "axis": "x",
+        "sign": 1,
+        "maxDeg": 75
+      }
+    },
+    "Headlights": {
+      "pivot": [
+        -4e-05,
+        0.69267,
+        1.95582
+      ],
+      "notes": "both lamp units (dark lamp pockets, projector rings and glass; LED blades use HeadlightEmissive)"
+    },
+    "Hood": {
+      "pivot": [
+        -0.0,
+        0.90584,
+        0.73599
+      ],
+      "notes": "hinge line at the cowl; open = rotation about local -X",
+      "open": {
+        "axis": "x",
+        "sign": -1,
+        "maxDeg": 70
+      }
+    },
+    "Interior": {
+      "pivot": [
+        0.0,
+        0.81613,
+        -0.395
+      ],
+      "notes": "seats, dash, steering wheel, centre console, floor mats"
+    },
+    "Radiator": {
+      "pivot": [
+        0.0,
+        0.50507,
+        1.53674
+      ],
+      "notes": "radiator core, tanks, hoses, fan + shroud"
+    },
+    "Suspension": {
+      "pivot": [
+        0.0,
+        0.50502,
+        0.07957
+      ],
+      "notes": "4 coil-over struts, front lower arms, rear trailing arms, anti-roll bar"
+    },
+    "Taillights": {
+      "pivot": [
+        0.00023,
+        0.77542,
+        -2.08432
+      ],
+      "notes": "full-width linking LED and separate wraparound blades"
+    },
+    "Wheel_FL": {
+      "pivot": [
+        0.793,
+        0.35,
+        1.445
+      ],
+      "notes": "origin at the axle; rolls forward about local +X (positive angle); children Tire, Rim, BrakeDisc, Caliper",
+      "roll": {
+        "axis": "x",
+        "sign": 1
+      }
+    },
+    "Wheel_FR": {
+      "pivot": [
+        -0.793,
+        0.35,
+        1.445
+      ],
+      "notes": "origin at the axle; rolls forward about local +X (positive angle); children Tire, Rim, BrakeDisc, Caliper",
+      "roll": {
+        "axis": "x",
+        "sign": 1
+      }
+    },
+    "Wheel_RL": {
+      "pivot": [
+        0.793,
+        0.35,
+        -1.445
+      ],
+      "notes": "origin at the axle; rolls forward about local +X (positive angle); children Tire, Rim, BrakeDisc, Caliper",
+      "roll": {
+        "axis": "x",
+        "sign": 1
+      }
+    },
+    "Wheel_RR": {
+      "pivot": [
+        -0.793,
+        0.35,
+        -1.445
+      ],
+      "notes": "origin at the axle; rolls forward about local +X (positive angle); children Tire, Rim, BrakeDisc, Caliper",
+      "roll": {
+        "axis": "x",
+        "sign": 1
+      }
+    }
+  },
+  "hotspots": {
+    "HS_Battery": [
+      0.523,
+      0.681,
+      1.425
+    ],
+    "HS_Brakes": [
+      0.849,
+      0.46147,
+      1.36695
+    ],
+    "HS_Engine": [
+      0.0,
+      0.83,
+      1.2
+    ],
+    "HS_Exhaust": [
+      -0.32,
+      0.293,
+      -2.199
+    ],
+    "HS_Fuel": [
+      -0.92001,
+      0.80824,
+      -1.48999
+    ],
+    "HS_Headlights": [
+      0.70451,
+      0.71441,
+      2.05776
+    ],
+    "HS_JackPoint_FL": [
+      0.84314,
+      0.15018,
+      0.78
+    ],
+    "HS_JackPoint_FR": [
+      -0.84314,
+      0.15018,
+      0.78
+    ],
+    "HS_JackPoint_RL": [
+      0.84802,
+      0.14868,
+      -0.78
+    ],
+    "HS_JackPoint_RR": [
+      -0.84802,
+      0.14868,
+      -0.78
+    ],
+    "HS_Suspension": [
+      0.615,
+      0.55,
+      1.475
+    ],
+    "HS_Tire": [
+      0.9115,
+      0.55683,
+      1.61855
+    ]
+  },
+  "constants": {
+    "wheelRadius": 0.35,
+    "rimRadius": 0.257,
+    "tireWidth": 0.225,
+    "track": 1.586,
+    "wheelbase": 2.89,
+    "frontAxleZ": 1.445,
+    "rearAxleZ": -1.445,
+    "wheelX": 0.793,
+    "length": 4.43,
+    "widthWithMirrors": 2.114,
+    "bodyWidth": 1.839,
+    "height": 1.41,
+    "gap": 0.006
+  },
+  "deviations": [
+    "Blender needs unique object names, so the 4 wheels export children called Tire, Tire.001 ... ; build_car.py rewrites the GLB JSON afterwards and strips the numeric suffix, so every Wheel_* has children named exactly Tire, Rim, BrakeDisc, Caliper.",
+    "Right-hand wheels (Wheel_FR, Wheel_RR) are mirrored geometry under an un-rotated node, so all four Wheel_* roll forward about local +X with a positive angle (as the contract asks). The right Rim spokes are therefore mirror images of the left ones.",
+    "Mirrors, bumper trim, grille, rocker cladding, fuel-flap ring and the pinch-weld flanges at the jacking points are part of Body (not of the doors). Body also carries an inner liner shell (materials Interior / PlasticMatte) and the wheel-house liners, so the cabin and engine bay are not see-through.",
+    "Node contents: Glass = windshield + both quarter windows + their black frames + wipers; door glass lives in Door_*; rear window and painted ducktail live in Hatch; Headlights = projectors, dark surrounds, glass covers and LED blades; Taillights = linked rear blades.",
+    "Caliper is a child of the Wheel node as the contract asks, so it spins with the wheel when the wheel node is rotated (physically a caliper stays still).",
+    "HS_Suspension sits on the front-left strut, which is inboard of the tyre inside the wheel arch. HS_Fuel is on the right-rear quarter (a flap outline only, no separate hinged node). HS_Brakes is on the outer face of the front-left caliper.",
+    "All materials are exported with doubleSided=true (Blender's default glTF export); the open sheets (glass, panel skins) rely on it.",
+    "Tyre sidewall lettering is not modelled on the car (the wheel-brake model carries it); the car tyre has a real tread (4 slanted block rows + centre rib) and two raised sidewall rings.",
+    "Exploded preview uses the same offsets/spins as src/three/LandingScene.tsx (PARTS) so it shows what the site shows; the rear view (preview_exploded_rear.png) is an extra shot of exhaust / fuel tank / rear suspension."
+  ]
+}
