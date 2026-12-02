@@ -7,21 +7,20 @@
   display: grid;
   gap: 0;
   padding: 12px 16px 12px;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   min-width: 118px;
-  transition: box-shadow 0.4s, border-color 0.4s;
+  transition: border-color 0.4s;
 }
 
 .gauge .mono {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 12px;
   color: var(--faint);
 }
 
 .gauge strong {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: 34px;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
@@ -34,8 +33,7 @@
 }
 
 .gauge.is-hot {
-  border-color: rgba(255, 120, 40, 0.7);
-  box-shadow: 0 0 40px -6px rgba(255, 110, 30, 0.8);
+  border-color: #ff9a3d;
 }
 
 .gauge.is-hot strong {
@@ -61,7 +59,6 @@
 .brake-cta__hint {
   font-size: 11px;
   color: var(--faint);
-  letter-spacing: 0.1em;
 }
 
 .pedal {
@@ -75,15 +72,13 @@
   align-items: center;
   gap: 14px;
   padding: 14px 26px 14px 16px;
-  border-radius: 999px;
-  background: var(--amber);
-  color: #241200;
-  font-family: var(--font-display);
-  font-weight: 800;
+  border-radius: 12px;
+  background: var(--candy);
+  color: #fff8f0;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 15px;
-  box-shadow:
-    0 8px 0 #9a5d0b,
-    0 18px 40px -10px rgba(255, 181, 71, 0.7);
+  box-shadow: 0 6px 0 var(--candy-deep);
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
@@ -91,27 +86,25 @@
   width: 28px;
   height: 34px;
   border-radius: 8px;
-  background: repeating-linear-gradient(0deg, #241200 0 3px, transparent 3px 7px);
+  background: repeating-linear-gradient(0deg, #fff8f0 0 3px, transparent 3px 7px);
   opacity: 0.6;
 }
 
 .pedal.is-down {
   transform: translateY(6px);
-  box-shadow:
-    0 2px 0 #9a5d0b,
-    0 10px 30px -10px rgba(255, 181, 71, 0.9);
+  box-shadow: 0 1px 0 var(--candy-deep);
 }
 
 .hyd {
   width: 100%;
   height: auto;
-  border-radius: 14px;
-  background: #120c17;
+  border-radius: var(--radius);
+  background: #191714;
 }
 
 .hyd__line {
   fill: none;
-  stroke: color-mix(in oklab, #ffb547 calc(30% + var(--on) * 70%), #3b3043);
+  stroke: color-mix(in oklab, var(--amber) calc(30% + var(--on) * 70%), #3d3832);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -136,7 +129,7 @@
 }
 
 .peak {
-  color: #ff9a3d;
+  color: var(--candy-2);
 }
 
 @media (max-width: 640px) {

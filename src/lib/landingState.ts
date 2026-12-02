@@ -14,7 +14,7 @@ export const landing = {
   /** pointer, -1..1 */
   px: 0,
   py: 0,
-  paint: 'chameleon',
+  paint: 'rust',
   rev: false,
   rpm: 850,
   /** performance.now() of the last exhaust pop */

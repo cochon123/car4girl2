@@ -10,6 +10,7 @@ const TiresLesson = lazy(() => import('./pages/lessons/TiresLesson'))
 const BrakesLesson = lazy(() => import('./pages/lessons/BrakesLesson'))
 const DashboardLesson = lazy(() => import('./pages/lessons/DashboardLesson'))
 const FlatTireLesson = lazy(() => import('./pages/lessons/FlatTireLesson'))
+const Winter = lazy(() => import('./pages/Winter'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -31,7 +32,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <Nav />
-      <Suspense fallback={<div className="route-loading" aria-live="polite">Warming up…</div>}>
+      <Suspense fallback={<div className="route-loading" aria-live="polite">Loading…</div>}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/learn/engine" element={<EngineLesson />} />
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/learn/brakes" element={<BrakesLesson />} />
           <Route path="/learn/dashboard" element={<DashboardLesson />} />
           <Route path="/learn/flat-tire" element={<FlatTireLesson />} />
+          <Route path="/winter" element={<Winter />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

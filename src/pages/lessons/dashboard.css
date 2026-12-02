@@ -6,9 +6,7 @@
   justify-items: center;
   gap: 36px;
   padding: 90px 24px 60px;
-  background:
-    radial-gradient(60% 50% at 50% 45%, rgba(169, 139, 255, 0.12), transparent 70%),
-    radial-gradient(40% 30% at 50% 80%, rgba(255, 61, 154, 0.08), transparent 70%);
+  background: var(--bg);
   perspective: 1200px;
 }
 
@@ -77,8 +75,7 @@
   stroke: var(--candy);
   stroke-width: 2.2;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 3px rgba(255, 61, 154, 0.9));
-}
+  }
 
 .gauge-svg__hub {
   fill: #0d0812;
@@ -90,7 +87,6 @@
   font-family: var(--font-mono);
   font-size: 5.5px;
   fill: rgba(255, 255, 255, 0.35);
-  letter-spacing: 0.08em;
 }
 
 .cluster__mid {
@@ -169,8 +165,8 @@
 }
 
 .cluster__msg {
-  font-size: 11px;
-  letter-spacing: 0.3em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.15);
   padding: 6px 14px;
   border-radius: 8px;
@@ -181,7 +177,6 @@
 .cluster--check .cluster__msg,
 .cluster--on .cluster__msg {
   color: #9fd8ff;
-  text-shadow: 0 0 8px rgba(124, 200, 255, 0.8);
 }
 
 .dash-actions {
@@ -202,8 +197,8 @@
   gap: 12px;
   align-items: start;
   padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius);
+  background: var(--bg-2);
   border: 1px solid var(--line);
   font-size: 14.5px;
   color: var(--muted);
@@ -222,17 +217,14 @@
 
 .legend__row--red > span {
   background: var(--red);
-  box-shadow: 0 0 10px var(--red);
 }
 
 .legend__row--amber > span {
   background: var(--amber);
-  box-shadow: 0 0 10px var(--amber);
 }
 
 .legend__row--green > span {
   background: linear-gradient(135deg, var(--green) 50%, var(--blue) 50%);
-  box-shadow: 0 0 10px var(--green);
 }
 
 .quiz {
@@ -245,16 +237,16 @@
   cursor: pointer;
   text-align: left;
   padding: 13px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.03);
-  font-weight: 700;
+  background: var(--bg);
+  font-weight: 600;
   font-size: 15px;
   transition: background 0.2s, border-color 0.2s;
 }
 
 .quiz__opt:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--fill-2);
 }
 
 .quiz__opt:disabled {
@@ -263,13 +255,13 @@
 
 .quiz__opt.is-right {
   border-color: var(--green);
-  background: rgba(78, 227, 143, 0.12);
+  background: color-mix(in oklab, var(--green) 14%, var(--bg));
   color: var(--green);
 }
 
 .quiz__opt.is-wrong {
   border-color: var(--red);
-  background: rgba(255, 77, 94, 0.1);
+  background: color-mix(in oklab, var(--red) 11%, var(--bg));
   color: var(--red);
 }
 
@@ -277,16 +269,15 @@
   display: grid;
   gap: 8px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius);
+  background: var(--bg-2);
   color: var(--muted);
   font-size: 15px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--candy);
 }
 
 .light-info strong {
   color: var(--text);
-  font-family: var(--font-display);
 }
 
 .light-info em {

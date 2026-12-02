@@ -84,7 +84,7 @@ function ScissorJack({ base, top, visible }: { base: THREE.Vector3; top: RefObje
   const saddle = useRef<THREE.Mesh>(null)
   const screw = useRef<THREE.Mesh>(null)
   const group = useRef<THREE.Group>(null)
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#d6ff4f', metalness: 0.4, roughness: 0.35 }), [])
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#de4a22', metalness: 0.4, roughness: 0.35 }), [])
   const dark = useMemo(() => new THREE.MeshStandardMaterial({ color: '#2b2433', metalness: 0.7, roughness: 0.4 }), [])
   const show = useRef(0)
   const l = 0.17
@@ -148,10 +148,10 @@ function CarScene({ step, onViews, visible }: { step: Step; onViews: (v: Record<
   const { root } = useModel('car')
   const pivot = useRef<THREE.Group>(null)
   const jackTop = useRef(new THREE.Vector3(0, 0.2, 0))
-  const paint = useMemo(() => makePaintMaterial(PAINTS.find((p) => p.id === 'lilac')!), [])
+  const paint = useMemo(() => makePaintMaterial(PAINTS.find((p) => p.id === 'sage')!), [])
   const rig = useMemo(() => {
     replaceMaterial(root, 'CarPaint', paint)
-    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#ff3d9a')
+    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#de4a22')
     const lamps = [...materialsNamed(root, 'HeadlightEmissive'), ...materialsNamed(root, 'TaillightEmissive')]
     lamps.forEach((m) => (m.userData.c0 = m.emissive.clone()))
     const g = (n: string) => node(root, n)
@@ -221,7 +221,7 @@ function CarScene({ step, onViews, visible }: { step: Step; onViews: (v: Record<
         </group>
       </group>
       <ScissorJack base={rig.jp} top={jackTop} visible={!!step.jack && visible} />
-      {visible && step.view === 'jack' && <NodeLabel obj={rig.jackPoint} label="Jacking point" sub="the reinforced notch" color="#d6ff4f" />}
+      {visible && step.view === 'jack' && <NodeLabel obj={rig.jackPoint} label="Jacking point" sub="the reinforced notch" color="#de4a22" />}
       <ReflectiveFloor resolution={512} />
       <SoftShadow scale={9} />
     </group>
@@ -231,7 +231,7 @@ function CarScene({ step, onViews, visible }: { step: Step; onViews: (v: Record<
 function NutScene({ visible, order, wrong, onNut }: { visible: boolean; order: number[]; wrong: number | null; onNut: (n: number) => void }) {
   const { root } = useModel('wheel')
   const nuts = useMemo(() => {
-    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#ff3d9a')
+    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#de4a22')
     return [1, 2, 3, 4, 5].map((n) => {
       const o = node(root, `LugNut_${n}`)
       if (o) rest(o)
@@ -267,7 +267,7 @@ function NutScene({ visible, order, wrong, onNut }: { visible: boolean; order: n
           m.emissive.set('#ff4d5e')
           m.emissiveIntensity = 0.9
         } else if (next && order.length === 0) {
-          m.emissive.set('#ff3d9a')
+          m.emissive.set('#de4a22')
           m.emissiveIntensity = 0.35 + 0.35 * Math.sin(time * 5)
         } else {
           m.emissiveIntensity = 0
@@ -304,7 +304,7 @@ function NutScene({ visible, order, wrong, onNut }: { visible: boolean; order: n
             obj={nut.o}
             offset={[0.03, 0, 0]}
             label={order.includes(nut.n) ? `✓ ${order.indexOf(nut.n) + 1}` : '?'}
-            color={order.includes(nut.n) ? '#4ee38f' : '#ff86c4'}
+            color={order.includes(nut.n) ? '#4ee38f' : '#ff8f63'}
             dim={!order.includes(nut.n)}
             onClick={() => onNut(nut.n)}
           />
@@ -426,16 +426,16 @@ function StarDiagram({ order }: { order: number[] }) {
   const pts = order.map(pos)
   return (
     <svg viewBox="0 0 120 120" className="star-svg" role="img" aria-label={`Star pattern: ${order.length} of 5 nuts done`}>
-      <circle cx="60" cy="60" r="52" fill="#19121f" stroke="rgba(255,255,255,0.12)" />
-      <circle cx="60" cy="60" r="14" fill="#2a2230" />
+      <circle cx="60" cy="60" r="52" fill="#221f1b" stroke="rgba(255,255,255,0.12)" />
+      <circle cx="60" cy="60" r="14" fill="#2d2924" />
       {pts.length > 1 && <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="#4ee38f" strokeWidth="2.5" strokeLinejoin="round" />}
       {[1, 2, 3, 4, 5].map((n) => {
         const [x, y] = pos(n)
         const k = order.indexOf(n)
         return (
           <g key={n} style={{ '--d': k } as CSSProperties}>
-            <circle cx={x} cy={y} r="9" fill={k >= 0 ? '#4ee38f' : '#3b3043'} />
-            <text x={x} y={y + 3.5} textAnchor="middle" fontSize="10" fontFamily="JetBrains Mono" fill={k >= 0 ? '#0d0812' : '#bba9c6'}>
+            <circle cx={x} cy={y} r="9" fill={k >= 0 ? '#4ee38f' : '#3d3832'} />
+            <text x={x} y={y + 3.5} textAnchor="middle" fontSize="10" fontFamily="JetBrains Mono" fill={k >= 0 ? '#191714' : '#b5ac9e'}>
               {k >= 0 ? k + 1 : ''}
             </text>
           </g>

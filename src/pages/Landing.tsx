@@ -1,10 +1,9 @@
 import { Canvas } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Preloader } from '../components/Preloader'
 import { Tach } from '../components/Tach'
-import { Wordmark } from '../components/Nav'
 import { Footer } from '../components/Footer'
 import { StageErrorBoundary } from '../components/StageErrorBoundary'
 import { LESSONS } from '../content/lessons'
@@ -87,27 +86,23 @@ export default function Landing() {
 
       <section className="hero" id="top">
         <div className="hero__copy">
-          <p className="kicker">Interactive car school · 6 lessons · free</p>
-          <h2 className="hero__title">
-            Cars, <em>finally</em> explained.
-          </h2>
-          <p className="hero__lede">Nobody is born knowing what a dipstick is. Spin the car, pop the hood and see how it all works in 3D, at your own pace.</p>
+          <h2 className="hero__title">How your car actually works, one part at a time.</h2>
+          <p className="hero__lede">
+            Six short lessons with a 3D car you can spin and take apart: what’s under the hood, what the lights mean, how to change a wheel. Free, about 40
+            minutes in total.
+          </p>
           <div className="hero__ctas">
             <Link to="/learn/engine" className="btn btn--candy">
-              Start lesson 01 <span aria-hidden="true">→</span>
+              Start with the engine
             </Link>
             <a href="#apart" className="btn btn--ghost">
-              Take it apart <span aria-hidden="true">↓</span>
+              Take the car apart ↓
             </a>
           </div>
         </div>
         <div className="hero__controls">
           <PaintPicker />
           <RevButton />
-        </div>
-        <div className="hero__scroll mono" aria-hidden="true">
-          <span>scroll</span>
-          <span className="hero__scroll-line" />
         </div>
       </section>
 
@@ -121,18 +116,13 @@ export default function Landing() {
                 <p>{s.body}</p>
               </div>
             ))}
-            <div className="apart__dots" aria-hidden="true">
-              {APART_STEPS.map((s, i) => (
-                <span key={s.title} className={step >= i ? 'is-on' : ''} />
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
       <div className="solid">
         <Syllabus />
-        <Marquee />
+        <WinterTeaser />
         <Myths />
         <Glossary />
         <FinalCta />
@@ -143,9 +133,9 @@ export default function Landing() {
 }
 
 const APART_STEPS = [
-  { kicker: 'Step inside', title: 'A car is about 30,000 parts.', body: 'Bolts, clips and wires included. Sounds like a lot. Keep scrolling.' },
-  { kicker: 'Breathe', title: 'You only need to know ten of them.', body: 'The rest is detail. These are the parts that keep you moving, stopping, cool and comfortable.' },
-  { kicker: 'Your move', title: 'Tap any part to learn it.', body: 'Every label opens a hands-on lesson. Start anywhere; there is no wrong order.' },
+  { kicker: '1 of 3', title: 'A car has about 30,000 parts.', body: 'That count includes every bolt, clip and wire. Most of them you will never touch.' },
+  { kicker: '2 of 3', title: 'About ten of them are worth knowing.', body: 'Engine, battery, radiator, brakes, tires, suspension, exhaust and fuel tank cover most of what you’ll hear about at the garage.' },
+  { kicker: '3 of 3', title: 'Each label opens a lesson.', body: 'Click a part to see how it works and what you can check yourself.' },
 ]
 
 function PaintPicker() {
@@ -154,7 +144,7 @@ function PaintPicker() {
   return (
     <div className="paint glass">
       <div className="paint__head">
-        <span className="kicker">Pick your paint</span>
+        <span className="paint__label">Paint</span>
         <span className="paint__name">{current.name}</span>
       </div>
       <div className="paint__row" role="radiogroup" aria-label="Car paint colour">
@@ -242,7 +232,7 @@ function RevButton() {
           Hold to rev
         </button>
         <span className="rev__hint">
-          sound on · or hold <kbd>R</kbd>
+          Turn your sound on. Or hold <kbd>R</kbd>.
         </span>
       </div>
     </div>
@@ -254,95 +244,88 @@ function Syllabus() {
   return (
     <section className="syllabus" id="lessons">
       <header className="section-head">
-        <p className="kicker">The syllabus</p>
-        <h2>
-          Six lessons.
-          <br />
-          Zero gatekeeping.
-        </h2>
-        <p>Each one is a hands-on 3D explainer you can spin, poke and take apart. About 40 minutes for the whole lot, in any order you like.</p>
+        <h2>The lessons</h2>
+        <p>Do them in order or skip around. Each takes 5 to 9 minutes, and your progress stays in this browser.</p>
       </header>
-      <ol className="cards">
-        {LESSONS.map((l) => (
-          <li key={l.slug}>
-            <Link to={`/learn/${l.slug}`} className="card" style={{ '--accent': l.accent } as CSSProperties}>
-              <div className="card__art">
-                <img src={`/img/lesson-${l.slug}.webp`} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.display = 'none')} />
-              </div>
-              <div className="card__top">
-                <span className="card__num">{l.num}</span>
-                <span className="chip">
-                  {done.includes(l.slug) ? '✓ done' : `${l.minutes} min`}
+      <ol className="lessons">
+        {LESSONS.map((l) => {
+          const isDone = done.includes(l.slug)
+          return (
+            <li key={l.slug}>
+              <Link to={`/learn/${l.slug}`} className={`lrow ${isDone ? 'is-done' : ''}`}>
+                <span className="lrow__num mono">{l.num}</span>
+                <span className="lrow__main">
+                  <strong>{l.title}</strong>
+                  <span>{l.blurb}</span>
                 </span>
-              </div>
-              <div className="card__body">
-                <h3>{l.title}</h3>
-                <p>{l.blurb}</p>
-                <span className="card__skill mono">→ {l.skill}</span>
-              </div>
-            </Link>
-          </li>
-        ))}
+                <span className="lrow__skill">{l.skill}</span>
+                <span className="lrow__time mono">{isDone ? 'Done ✓' : `${l.minutes} min`}</span>
+              </Link>
+            </li>
+          )
+        })}
       </ol>
     </section>
   )
 }
 
-function Marquee() {
-  const a = ['No dumb questions', 'No gatekeeping', 'No “well, actually”', 'Torque is just twist', 'You can do this']
-  const b = ['Pop the hood', 'Check the oil', 'Read the tire', 'Trust your gut', 'Ask the mechanic why']
-  const row = (items: string[]) => [...items, ...items, ...items].map((s, i) => (
-    <span key={i}>
-      {s}
-      <i aria-hidden="true">✦</i>
-    </span>
-  ))
+function WinterTeaser() {
+  const navigate = useNavigate()
+  const [code, setCode] = useState('')
+  const month = new Date().getMonth()
+  const inSeason = month >= 9 || month <= 3
   return (
-    <section className="marquee" aria-label="Our promises: no dumb questions, no gatekeeping, you can do this">
-      <div className="marquee__row marquee__row--a" aria-hidden="true">
-        <div>{row(a)}</div>
+    <section className="wteaser" id="winter">
+      <div className="wteaser__copy">
+        <p className="kicker">{inSeason ? 'It’s tire season' : 'Before the first snow'}</p>
+        <h2>Below 7 °C, all-season tires stop gripping well.</h2>
+        <p>
+          Winter tires can stop up to 30% shorter on cold roads. Our winter guide explains what to buy, when to put them on, and lists the cheapest sets we could find in
+          Calgary.
+        </p>
       </div>
-      <div className="marquee__row marquee__row--b" aria-hidden="true">
-        <div>{row(b)}</div>
-      </div>
+      <form
+        className="wteaser__form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          // router state, not the URL: the postal code never reaches a server log
+          navigate('/winter', { state: { fsa: code } })
+        }}
+      >
+        <label htmlFor="wteaser-code">Your postal code</label>
+        <div>
+          <input id="wteaser-code" className="mono" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 7))} placeholder="T2N 1N4" autoComplete="postal-code" />
+          <button className="btn btn--candy" type="submit">
+            Show shops and prices
+          </button>
+        </div>
+        <p>It stays in your browser.</p>
+      </form>
     </section>
   )
 }
 
 function Myths() {
-  const [flipped, setFlipped] = useState<number[]>([])
   return (
     <section className="myths" id="myths">
       <header className="section-head">
-        <p className="kicker">Myth vs. fact</p>
-        <h2>Things people say about cars.</h2>
-        <p>Some of these get repeated by people who sound very sure of themselves. Tap a card to flip it.</p>
+        <h2>Things people tell you about cars</h2>
+        <p>Some of it was true in 1985. Here is what holds up today.</p>
       </header>
-      <div className="myths__grid">
-        {MYTHS.map((m, i) => {
-          const on = flipped.includes(i)
-          return (
-            <button
-              key={m.myth}
-              className={`flip ${on ? 'is-flipped' : ''}`}
-              onClick={() => setFlipped((f) => (on ? f.filter((x) => x !== i) : [...f, i]))}
-              aria-pressed={on}
-            >
-              <span className="flip__inner">
-                <span className="flip__face flip__front">
-                  <span className="flip__tag mono">Myth</span>
-                  <span className="flip__text">“{m.myth}”</span>
-                  <span className="flip__cta mono">tap to flip ↻</span>
-                </span>
-                <span className="flip__face flip__back">
-                  <span className="flip__tag mono">Fact</span>
-                  <span className="flip__text flip__text--small">{m.fact}</span>
-                </span>
-              </span>
-            </button>
-          )
-        })}
-      </div>
+      <dl className="myths__list">
+        {MYTHS.map((m) => (
+          <div key={m.myth} className="myth">
+            <dt>
+              <span className="myth__tag">They say</span>
+              <s>{m.myth}</s>
+            </dt>
+            <dd>
+              <span className="myth__tag myth__tag--fact">Actually</span>
+              {m.fact}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }
@@ -353,8 +336,8 @@ function Glossary() {
   return (
     <section className="glossary">
       <header className="section-head">
-        <p className="kicker">Say it with confidence</p>
-        <h2>The words people throw around.</h2>
+        <h2>Words you’ll hear at the garage</h2>
+        <p>Pick one to see what it means, in plain words.</p>
       </header>
       <div className="glossary__body">
         <div className="glossary__chips" role="tablist" aria-label="Car words">
@@ -365,12 +348,12 @@ function Glossary() {
           ))}
         </div>
         <div className="glossary__card glass" role="tabpanel" aria-live="polite">
-          <p className="kicker">{g.say}</p>
           <h3>{g.word}</h3>
+          <p className="glossary__say">Also called: {g.say}</p>
           <p>{g.def}</p>
           {g.lesson && (
             <Link className="glossary__link" to={`/learn/${g.lesson}`}>
-              See it in 3D →
+              See it in the lesson →
             </Link>
           )}
         </div>
@@ -383,23 +366,16 @@ function FinalCta() {
   return (
     <section className="final">
       <div className="final__inner">
-        <p className="kicker">Last thing</p>
-        <h2>
-          You don’t have to love cars.
-          <br />
-          <span>You deserve to understand yours.</span>
-        </h2>
+        <h2>Not sure where to start? Check your oil.</h2>
+        <p>It takes about eight minutes and a paper towel, and it’s the check that saves the most engines.</p>
         <div className="hero__ctas">
           <Link to="/learn/under-the-hood" className="btn btn--candy">
-            Do the 5-minute hood check →
+            Open the hood check
           </Link>
-          <Link to="/learn/engine" className="btn btn--ghost">
-            Start at lesson 01
+          <Link to="/learn/winter-tires" className="btn btn--ghost">
+            Winter tires near you
           </Link>
         </div>
-      </div>
-      <div className="final__mark" aria-hidden="true">
-        <Wordmark size="lg" />
       </div>
     </section>
   )

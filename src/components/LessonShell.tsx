@@ -28,8 +28,8 @@ export function LessonCanvas({ children, fov = 35, warm = false, shadows = true 
   return (
     <StageErrorBoundary>
       <Canvas shadows={shadows} dpr={[1, 1.75]} camera={{ fov, near: 0.02, far: 60, position: [3, 2, 4] }} gl={{ antialias: true }}>
-        <color attach="background" args={['#0d0812']} />
-        <fog attach="fog" args={['#0d0812', 9, 26]} />
+        <color attach="background" args={['#191714']} />
+        <fog attach="fog" args={['#191714', 9, 26]} />
         <LessonLights warm={warm} />
         <Suspense fallback={null}>{children}</Suspense>
       </Canvas>
@@ -44,7 +44,7 @@ function StageLoader() {
   return (
     <div className="stage-loader" role="status">
       <span className="stage-loader__bar" style={{ '--p': `${progress}%` } as CSSProperties} />
-      <span className="mono">Rolling it out of the garage · {Math.round(progress)}%</span>
+      <span className="mono">Loading the model · {Math.round(progress)}%</span>
     </div>
   )
 }
@@ -64,13 +64,13 @@ export function LessonShell({ slug, stage, children, stageOverlay, hint = 'drag 
   useEffect(() => {
     document.title = `${meta.title} · Car4Girl2`
     return () => {
-      document.title = 'Car4Girl2 · cars, finally explained'
+      document.title = 'Car4Girl2 · how your car works'
     }
   }, [meta.title])
 
   return (
     <main className="lesson" style={{ '--accent': meta.accent } as CSSProperties}>
-      <div className="lesson__stage">
+      <div className="lesson__stage surface-dark">
         {stage}
         {stageOverlay}
         {hint && (

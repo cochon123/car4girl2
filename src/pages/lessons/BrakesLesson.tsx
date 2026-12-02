@@ -35,7 +35,7 @@ function BrakeWheel({ sim }: { sim: RefObject<Sim> }) {
     const outer = g('BrakePad_Outer')
     const piston = g('CaliperPiston')
     for (const o of [spin, inner, outer, piston]) if (o) rest(o)
-    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#ff3d9a')
+    for (const m of materialsNamed(root, 'BrakeCaliper')) m.color.set('#de4a22')
     const disc = materialsNamed(root, 'BrakeDisc')
     return { spin, inner, outer, piston, disc }
   }, [root])
@@ -235,13 +235,13 @@ function Hydraulics({ on }: { on: number }) {
     <svg viewBox="0 0 380 170" className={`hyd ${on > 0.3 ? 'is-flowing' : ''}`} role="img" aria-label={`Brake system diagram, line pressure about ${bar} bar`} style={{ '--on': on } as CSSProperties}>
       {/* pedal */}
       <g transform={`rotate(${on * 14} 34 30)`}>
-        <line x1="34" y1="30" x2="34" y2="120" stroke="#bba9c6" strokeWidth="5" strokeLinecap="round" />
-        <rect x="18" y="116" width="32" height="12" rx="4" fill="#bba9c6" />
+        <line x1="34" y1="30" x2="34" y2="120" stroke="#b5ac9e" strokeWidth="5" strokeLinecap="round" />
+        <rect x="18" y="116" width="32" height="12" rx="4" fill="#b5ac9e" />
       </g>
-      <line x1="34" y1="62" x2={84 + on * 8} y2="62" stroke="#7f6d8c" strokeWidth="3" />
+      <line x1="34" y1="62" x2={84 + on * 8} y2="62" stroke="#857d70" strokeWidth="3" />
       {/* booster + master cylinder */}
-      <circle cx="104" cy="62" r="22" fill="#2a2230" stroke="#5a4a66" />
-      <rect x="126" y="52" width="58" height="20" rx="5" fill="#2a2230" stroke="#5a4a66" />
+      <circle cx="104" cy="62" r="22" fill="#2d2924" stroke="#5a5348" />
+      <rect x="126" y="52" width="58" height="20" rx="5" fill="#2d2924" stroke="#5a5348" />
       <rect x="140" y="36" width="26" height="16" rx="3" fill="#ffb547" opacity="0.7" />
       {/* lines to wheels */}
       <path className="hyd__line" d="M184 58 H 300 V 26" />
@@ -255,19 +255,19 @@ function Hydraulics({ on }: { on: number }) {
         [258, 144],
       ].map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <rect x="-6" y="-12" width="22" height="24" rx="5" fill="#ff3d9a" opacity={0.55 + on * 0.45} />
+          <rect x="-6" y="-12" width="22" height="24" rx="5" fill="#de4a22" opacity={0.55 + on * 0.45} />
         </g>
       ))}
-      <text x="104" y="104" fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
+      <text x="104" y="104" fill="#857d70" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
         booster
       </text>
-      <text x="155" y="90" fill="#7f6d8c" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
+      <text x="155" y="90" fill="#857d70" fontSize="10" fontFamily="JetBrains Mono" textAnchor="middle">
         master cyl.
       </text>
       <text x="350" y="88" fill="#ffb547" fontSize="13" fontFamily="JetBrains Mono" textAnchor="middle" fontWeight="600">
         {bar} bar
       </text>
-      <text x="350" y="104" fill="#7f6d8c" fontSize="9.5" fontFamily="JetBrains Mono" textAnchor="middle">
+      <text x="350" y="104" fill="#857d70" fontSize="9.5" fontFamily="JetBrains Mono" textAnchor="middle">
         line pressure
       </text>
     </svg>

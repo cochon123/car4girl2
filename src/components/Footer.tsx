@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__brand">
         <Wordmark />
-        <p>A free, interactive car school for anyone who’s ever been told “it’s complicated”.</p>
+        <p>Free 3D lessons on how your car works, for people who are new to it.</p>
       </div>
       <nav className="footer__links" aria-label="All lessons">
         {LESSONS.map((l) => (
@@ -15,10 +15,11 @@ export function Footer() {
             <span className="mono">{l.num}</span> {l.short}
           </Link>
         ))}
+        <Link to="/winter">Winter tires near you</Link>
       </nav>
       <p className="footer__fine">
-        A learning resource, not a repair manual: your owner’s manual always wins, and when something feels wrong, a good mechanic will happily explain. Models built
-        procedurally in Blender, rendered live with three.js.
+        A learning resource, not a repair manual: your owner’s manual always wins, and when something feels wrong, a good mechanic will happily explain. Tire prices on the
+        winter page are a dated snapshot, not quotes, and we earn nothing from any shop.
       </p>
     </footer>
   )

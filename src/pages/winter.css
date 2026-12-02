@@ -1,0 +1,522 @@
+.winter {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 120px var(--gutter) 80px;
+  display: grid;
+  gap: 48px;
+}
+
+.winter a {
+  color: var(--candy-2);
+  text-underline-offset: 2px;
+}
+
+.winter .muted {
+  color: var(--muted);
+}
+
+.winter .small {
+  font-size: 14px;
+}
+
+.winter__head {
+  display: grid;
+  gap: 14px;
+}
+
+.winter__head h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.025em;
+}
+
+.winter__lede {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* ---------- postal code card ---------- */
+
+.postal {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.postal__label {
+  font-weight: 700;
+}
+
+.postal__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.postal__input {
+  width: 11ch;
+  padding: 10px 12px;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.postal__input:focus {
+  outline: none;
+  border-color: var(--candy);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--candy) 22%, transparent);
+}
+
+.postal__result {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.postal__err {
+  color: var(--red);
+}
+
+.postal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.postal__remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.postal__remember input {
+  accent-color: var(--candy);
+}
+
+/* ---------- numbered sections ---------- */
+
+.wsec {
+  display: grid;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 2px solid var(--text);
+}
+
+.wsec h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.wsec__n {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.wsec__body {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.wsub {
+  font-size: 22px;
+  margin-top: 18px;
+}
+
+.cite {
+  font-size: 13px;
+  color: var(--faint) !important;
+}
+
+.note {
+  padding: 10px 14px;
+  border-left: 3px solid var(--amber);
+  background: var(--fill);
+}
+
+/* ---------- the rule card ---------- */
+
+.rule {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border-left: 4px solid var(--teal);
+}
+
+.rule--required {
+  border-left-color: var(--candy);
+}
+
+.rule__where {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rule__verdict {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* ---------- facts ---------- */
+
+.facts {
+  display: grid;
+  gap: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.fact:first-child {
+  padding-top: 4px;
+}
+
+.fact__big {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--candy-2);
+}
+
+.fact__text {
+  display: grid;
+  gap: 6px;
+}
+
+.fact__text h3 {
+  font-size: 21px;
+}
+
+.fact__text > div {
+  color: var(--muted);
+}
+
+.fact__text .cite {
+  display: block;
+  margin-top: 6px;
+}
+
+.bars {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 4px 0 10px;
+}
+
+.bars__label {
+  font: 600 11px var(--font-body);
+  fill: var(--muted);
+}
+
+.bars__label--accent {
+  fill: var(--candy-2);
+}
+
+.bars__long {
+  fill: var(--faint);
+}
+
+.bars__short {
+  fill: var(--candy);
+}
+
+.bars__stop {
+  stroke: var(--text);
+  stroke-dasharray: 3 3;
+}
+
+.symbol {
+  width: 96px;
+  height: auto;
+}
+
+.symbol path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.symbol__flake line {
+  stroke: var(--candy);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ---------- season strip ---------- */
+
+.season {
+  position: relative;
+  height: 78px;
+  margin-top: 6px;
+}
+
+.season__months {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: 1px solid var(--line-strong);
+}
+
+.season__months span {
+  padding-top: 6px;
+  font-size: 12.5px;
+  color: var(--faint);
+  border-left: 1px solid var(--line);
+  padding-left: 4px;
+}
+
+.season__band {
+  position: absolute;
+  top: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sky) 22%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--sky) 45%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.season__today {
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  width: 0;
+  border-left: 2px solid var(--candy);
+}
+
+.season__today span {
+  position: absolute;
+  top: -2px;
+  left: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--candy-2);
+}
+
+/* ---------- shops ---------- */
+
+.shops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px 28px;
+}
+
+.shops__chain h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.shops ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.shops li {
+  display: grid;
+  gap: 1px;
+}
+
+.shops li a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shops li a:hover {
+  text-decoration: underline;
+}
+
+.shops li .mono {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* ---------- prices ---------- */
+
+.winter .seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--fill-2);
+  justify-self: start;
+}
+
+.winter .seg button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.winter .seg button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.ptable-wrap {
+  overflow-x: auto;
+  margin: 0 -4px;
+}
+
+.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.ptable caption {
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--faint);
+  padding: 0 4px 8px;
+}
+
+.ptable th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 8px 4px;
+  border-bottom: 2px solid var(--text);
+}
+
+.ptable td {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line-strong);
+  vertical-align: top;
+}
+
+.ptable .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ptable tbody tr:first-child td {
+  background: color-mix(in srgb, var(--candy) 7%, transparent);
+}
+
+.ptable a {
+  font-weight: 600;
+}
+
+.sub {
+  display: block;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--candy);
+  color: var(--paper);
+  vertical-align: 2px;
+}
+
+.plist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.plist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plist li > .mono {
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.winter__fine {
+  font-size: 14px;
+  color: var(--faint);
+  max-width: 700px;
+}
+
+@media (min-width: 900px) and (min-height: 700px) {
+  .postal {
+    position: sticky;
+    top: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .winter {
+    padding-top: 92px;
+    gap: 36px;
+  }
+  .postal__input {
+    font-size: 18px;
+  }
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .fact__big {
+    font-size: 34px;
+  }
+  .season__months span {
+    font-size: 10px;
+    padding-left: 2px;
+  }
+  .ptable {
+    font-size: 14px;
+  }
+  .ptable th:nth-child(4),
+  .ptable td:nth-child(4) {
+    display: none;
+  }
+  .plist li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

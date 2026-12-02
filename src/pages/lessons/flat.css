@@ -7,13 +7,12 @@
   align-items: center;
   gap: 14px;
   padding: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-lg);
 }
 
 .flat-bar__n {
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
